@@ -391,6 +391,58 @@ Transform:
   - {fileID: 1787995854}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1155264671
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1155264673}
+  - component: {fileID: 1155264672}
+  m_Layer: 0
+  m_Name: _Draw
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1155264672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155264671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 881cd479b38771b44a97473869de33f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Zone
+  cardsFaceUp: 0
+  cardState: 0
+  order: 0
+  contents: []
+--- !u!224 &1155264673
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155264671}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 10.7, y: 7.2}
+  m_SizeDelta: {x: 2.56, y: 3.56}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1416972435
 GameObject:
   m_ObjectHideFlags: 0
@@ -420,7 +472,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ec5dc04d62fd6c45afda120c1b6ba01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  order: 0
+  cardsFaceUp: 1
+  cardState: 1
+  order: 2
   contents: []
   gap: 0.5
   isReverse: 0
@@ -440,7 +494,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -8}
+  m_AnchoredPosition: {x: -2, y: -8}
   m_SizeDelta: {x: 22, y: 4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1611792317
@@ -688,6 +742,11 @@ MonoBehaviour:
   prefabSprite: {fileID: 1000014090761352, guid: 30a6ba41f0d264815a76b64a60ee0b62, type: 3}
   startFaceUp: 1
   suits: RGBVM
+  deckConfig:
+  - suits: RGBV
+    counts: 020000000400000004000000020000000000000000000000000000000000000001000000
+  - suits: M
+    counts: 000000000500000006000000050000000500000002000000010000000100000001000000
   deckAnchor: {fileID: 0}
   cards: []
 --- !u!114 &1787995858
@@ -706,8 +765,9 @@ MonoBehaviour:
   drawPile: []
   discardPile: []
   playArea: []
-  startingHand: 10
-  hand: {fileID: 1416972436}
+  startingHand: 12
+  zoneHand: {fileID: 1416972436}
+  zoneDraw: {fileID: 1155264672}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -716,3 +776,4 @@ SceneRoots:
   - {fileID: 241041376}
   - {fileID: 7211279}
   - {fileID: 1416972437}
+  - {fileID: 1155264673}

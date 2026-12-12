@@ -15,7 +15,8 @@ public class LootGame : MonoBehaviour
     public List<SeaPile> playArea;
 
     public int startingHand = 5;
-    public ZoneHand hand;
+    public ZoneHand zoneHand;
+    public Zone zoneDraw;
 
     private Transform layoutAnchor;
     private Deck deck;
@@ -30,8 +31,10 @@ public class LootGame : MonoBehaviour
         Deck.Shuffle(ref deck.cards);
 
         drawPile = ConvertCards(deck.cards);
+        zoneDraw.Add(drawPile);
 
         AddCardToHand();
+        //UpdateDrawPile();
     }
 
     private List<CardLoot> ConvertCards(List<Card> cardList)
@@ -50,10 +53,15 @@ public class LootGame : MonoBehaviour
     {
         if (count >= startingHand) return;
 
-        CardLoot drawn = drawPile[count];
-        hand.Add(drawn);
+        CardLoot drawn = zoneDraw.Draw();
+        zoneHand.Add(drawn);
         count++;
 
         Invoke(nameof(AddCardToHand), 0.5f);
+    }
+
+    private void UpdateDrawPile()
+    {
+        zoneDraw.Arrange();
     }
 }

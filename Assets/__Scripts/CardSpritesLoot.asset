@@ -16,11 +16,16 @@ MonoBehaviour:
   cardBackGold: {fileID: 21300000, guid: 8ecf4828943064b3a96f6258b54c0f11, type: 3}
   cardFront: {fileID: 21300000, guid: 873a7658b7ec742228520c7b15510f4d, type: 3}
   cardFrontGold: {fileID: 21300000, guid: 944dc539459fe4109b973bd4c97f68ee, type: 3}
-  suitPirateR: {fileID: 21300000, guid: 3f3ffa8970b63467cad6ba98725b1c95, type: 3}
-  suitPirateG: {fileID: 21300000, guid: f2e3abd22e9ae4d17ab5c0659ff3e024, type: 3}
-  suitPirateB: {fileID: 21300000, guid: a7994da692eef4500be008b80674eecb, type: 3}
-  suitPirateV: {fileID: 21300000, guid: f8c2745f3b53149c595d8fde43185468, type: 3}
-  suitMerchant: {fileID: 21300000, guid: f8c2745f3b53149c595d8fde43185468, type: 3}
+  suitPirateR: {fileID: 21300000, guid: 2f801683a8aade4478a3276c36ff8984, type: 3}
+  suitPirateG: {fileID: 21300000, guid: 2f801683a8aade4478a3276c36ff8984, type: 3}
+  suitPirateB: {fileID: 21300000, guid: 2f801683a8aade4478a3276c36ff8984, type: 3}
+  suitPirateV: {fileID: 21300000, guid: 2f801683a8aade4478a3276c36ff8984, type: 3}
+  suitMerchant: {fileID: 21300000, guid: c318122e3ff01c0478f450296f98eb5d, type: 3}
+  colorPirateR: {r: 0.5450981, g: 0, b: 0, a: 1}
+  colorPirateG: {r: 0.1333333, g: 0.5450981, b: 0.1333333, a: 1}
+  colorPirateB: {r: 0.254902, g: 0.4117647, b: 0.882353, a: 1}
+  colorPirateV: {r: 0.5411765, g: 0.1686275, b: 0.8862746, a: 1}
+  colorMerchant: {r: 0.854902, g: 0.6470588, b: 0.1254902, a: 1}
   faceSprites:
   - {fileID: 21300000, guid: 8627cb5f71edd764d937b86469b02e7c, type: 3}
   - {fileID: 21300000, guid: 756ae8241a665d749b27dfd994b54b74, type: 3}
@@ -37,5 +42,4 @@ MonoBehaviour:
   - {fileID: -8277944437088134005, guid: d0c845d4237544f98853405c6817ee79, type: 3}
   - {fileID: 3559515457512599280, guid: d0c845d4237544f98853405c6817ee79, type: 3}
   - {fileID: 8109854217852864694, guid: d0c845d4237544f98853405c6817ee79, type: 3}
-  - {fileID: 8831277627142835406, guid: d0c845d4237544f98853405c6817ee79, type: 3}
-  - {fileID: 6916494102344939985, guid: d0c845d4237544f98853405c6817ee79, type: 3}
+  - {fileID: -1375566778094241972, guid: d0c845d4237544f98853405c6817ee79, type: 3}

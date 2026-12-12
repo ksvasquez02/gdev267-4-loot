@@ -10,7 +10,7 @@ public class ZoneHand : Zone
 
     private float Dir { get { return isReverse ? -1f : 1f; }  }
 
-    protected override void Arrange()
+    public override void Arrange()
     {
         if (contents.Count <= 0) return;
 
@@ -34,7 +34,6 @@ public class ZoneHand : Zone
             pos.x += adjusted;
             card.transform.position = pos;
 
-            card.SetSpriteSortingLayer("Target");
             card.SetSpriteSortingOrder(-200 + i * 3);
         }
     }
