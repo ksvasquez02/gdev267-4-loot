@@ -63,6 +63,10 @@ public class Card : MonoBehaviour
             if (pip.type == "suit")
             {
                 sRend.sprite = CardSprites.Suits[suit];
+                if (CardSprites.Colors.TryGetValue(suit, out Color suitCol))
+                {
+                    sRend.color = suitCol;
+                }
             }
             else
             {
@@ -90,6 +94,11 @@ public class Card : MonoBehaviour
             sRend.sprite = CardSprites.Suits[suit];
             sRend.sortingOrder = 1;
 
+            if (CardSprites.Colors.TryGetValue(suit, out Color suitCol))
+            {
+                sRend.color = suitCol;
+            }
+
             pipGO.transform.localPosition = pip.loc;
             if (pip.flip) pipGO.transform.rotation = _flipRot;
             if (pip.scale != 1) pipGO.transform.localScale = Vector3.one * pip.scale;
@@ -115,6 +124,11 @@ public class Card : MonoBehaviour
         SpriteRenderer sRend = faceGO.GetComponent<SpriteRenderer>();
         sRend.sprite = faceSprite;
         sRend.sortingOrder = 1;
+
+        if (CardSprites.Colors.TryGetValue(suit, out Color suitCol))
+        {
+            sRend.color = suitCol;
+        }
 
         faceGO.transform.localPosition = Vector3.zero;
 

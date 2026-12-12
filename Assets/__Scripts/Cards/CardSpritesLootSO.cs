@@ -19,6 +19,13 @@ public class CardSpritesLootSO : CardSpritesBaseSO
     public Sprite suitPirateV;
     public Sprite suitMerchant;
 
+    [Header("Suit Colors")]
+    public Color colorPirateR;
+    public Color colorPirateG;
+    public Color colorPirateB;
+    public Color colorPirateV;
+    public Color colorMerchant;
+
     [Header("Pip Sprites")]
     public Sprite[] faceSprites;
     public Sprite[] rankSprites;
@@ -26,6 +33,7 @@ public class CardSpritesLootSO : CardSpritesBaseSO
     //private static CardSpritesLootSO S;
     //public static CardSpriteData SPRITES;
     public static Dictionary<char, Sprite> SUITS { get; private set; }
+    public static Dictionary<char, Color> COLORS { get; private set; }
 
     public override void Init()
     {
@@ -49,6 +57,15 @@ public class CardSpritesLootSO : CardSpritesBaseSO
             {'M', cSS0.suitMerchant }
         };
 
-        SPRITES = new CardSpriteData(cSS0.cardBack, cSS0.faceSprites, cSS0.rankSprites, SUITS);
+        COLORS = new Dictionary<char, Color>()
+        {
+            {'R', cSS0.colorPirateR },
+            {'G', cSS0.colorPirateG },
+            {'B', cSS0.colorPirateB },
+            {'V', cSS0.colorPirateV },
+            {'M', cSS0.colorMerchant }
+        };
+
+        SPRITES = new CardSpriteData(cSS0.cardBack, cSS0.faceSprites, cSS0.rankSprites, SUITS, COLORS);
     }
 }

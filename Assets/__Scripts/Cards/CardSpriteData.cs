@@ -10,13 +10,19 @@ public class CardSpriteData
     public Sprite Back { get; private set; }
     public Dictionary<char, Sprite> Suits { get; private set; }
 
-    public CardSpriteData(Sprite back, Sprite[] faceSprs, Sprite[] rankSprs, Dictionary<char, Sprite> suits)
+    public Dictionary<char, Color> Colors { get; private set; }
+
+    public CardSpriteData(Sprite back, Sprite[] faceSprs, Sprite[] rankSprs, Dictionary<char, Sprite> suits, Dictionary<char,Color> colors)
     {
         Back = back;
         Faces = faceSprs;
         Ranks = rankSprs;
         Suits = suits;
+        Colors = colors;
     }
+    public CardSpriteData(Sprite back, Sprite[] faceSprs, Sprite[] rankSprs, Dictionary<char, Sprite> suits)
+        : this(back, faceSprs, rankSprs, suits, new())
+    { }
 
     public Sprite GetFace(string name)
     {

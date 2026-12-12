@@ -1,16 +1,24 @@
 ﻿using System.Collections.Generic;
-using System.Text;
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(JsonParseDeck))]
 public class Deck : MonoBehaviour
 {
+    [Serializable]
+    public struct Config
+    {
+        public string suits;
+        public List<int> counts;
+    }
+
     [Header("Inscribed")]
     public CardSpritesBaseSO cardSprites;
     public GameObject prefabCard;
     public GameObject prefabSprite;
     public bool startFaceUp = true;
     public string suits = "CDHS";
+    public List<Config> deckConfig = new();
 
     [Header("Dynamic")]
     public Transform deckAnchor;
@@ -38,7 +46,14 @@ public class Deck : MonoBehaviour
             deckAnchor = anchorGO.transform;
         }
 
-        MakeCards();  
+        if (deckConfig.Count > 0)
+        {
+            MakeCardsConfigured();
+        }
+        else
+        {
+            MakeCards();
+        }
     }
 
     private void MakeCards()
@@ -57,6 +72,35 @@ public class Deck : MonoBehaviour
             }
         }
     }
+    private void MakeCardsConfigured()
+    {
+        cards = new List<Card>();
+        Card c;
+
+        int col = 0;
+        int row = 0;
+        foreach(Config cfg in deckConfig)
+        {
+            for (int suitId = 0; suitId < cfg.suits.Length; suitId++)
+            {
+                char suit = cfg.suits[suitId];
+                for (int rank = 1; rank <= cfg.counts.Count; rank++)
+                {
+                    int copies = cfg.counts[rank - 1];
+                    for (int i = 0; i < copies; i++)
+                    {
+                        c = MakeCard(suit, rank);
+                        cards.Add(c);
+                        // Test position
+                        c.transform.position = new Vector3((col - 7) * 3, (row - 1.5f) * 4, 0);
+                        col++;
+                    }
+                }
+                col = 0;
+                row++;
+            }
+        }
+    }
 
     private Card MakeCard(char suit, int rank)
     {
@@ -72,7 +116,7 @@ public class Deck : MonoBehaviour
 
         while (refCards.Count > 0)
         {
-            int i = Random.Range(0, refCards.Count);
+            int i = UnityEngine.Random.Range(0, refCards.Count);
             shuffledCards.Add(refCards[i]);
             refCards.RemoveAt(i);
         }

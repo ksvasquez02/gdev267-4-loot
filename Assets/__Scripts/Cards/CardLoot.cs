@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum eCardState { drawpile, hand, play, discard, score }
-
 public class CardLoot : Card
 {
+    public enum EState { drawpile, hand, play, discard, score }
+
     [Header("Dynamic: CardProspector")]
-    public eCardState state = eCardState.drawpile;
+    public EState state = EState.drawpile;
     public int ownerId = -1;
 
     public int layoutId;
@@ -19,12 +19,10 @@ public class CardLoot : Card
 
     public override void Init(char eSuit, int eRank, bool startFaceUp = true)
     {
-        if (eSuit == 'M')
+        if (CardSprites.Colors.TryGetValue(eSuit, out Color suitCol))
         {
-            color = Color.goldenRod;
-            colS = "GoldenRod";
+            color = suitCol;
         }
-        // To do: color
 
         base.Init(eSuit, eRank, startFaceUp);
     }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -13,6 +14,9 @@ public class LootGame : MonoBehaviour
     public List<CardLoot> discardPile;
     public List<SeaPile> playArea;
 
+    public int startingHand = 5;
+    public ZoneHand hand;
+
     private Transform layoutAnchor;
     private Deck deck;
     private JsonLayout jsonLayout;
@@ -23,9 +27,11 @@ public class LootGame : MonoBehaviour
         deck = GetComponent<Deck>();
 
         deck.InitDeck();
-        //Deck.Shuffle(ref deck.cards);
+        Deck.Shuffle(ref deck.cards);
 
         drawPile = ConvertCards(deck.cards);
+
+        AddCardToHand();
     }
 
     private List<CardLoot> ConvertCards(List<Card> cardList)
@@ -37,5 +43,17 @@ public class LootGame : MonoBehaviour
             cardProsList.Add(cp);
         }
         return cardProsList;
+    }
+
+    int count = 0;
+    private void AddCardToHand()
+    {
+        if (count >= startingHand) return;
+
+        CardLoot drawn = drawPile[count];
+        hand.Add(drawn);
+        count++;
+
+        Invoke(nameof(AddCardToHand), 0.5f);
     }
 }
