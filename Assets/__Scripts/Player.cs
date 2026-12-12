@@ -8,13 +8,15 @@ public class Player : MonoBehaviour
     public int id = -1;
     public GameObject hud;
     public ZoneHand hand;
-    public List<CardLoot> loot = new();
+    public ZonePile loot;
 
     public void Init(GameObject hud, int id)
     {
         this.hud = hud;
         this.id = id;
+
         hand = hud.GetComponentInChildren<ZoneHand>();
+        loot = hud.GetComponentInChildren<ZonePile>();
     }
 
     public void DisplayHUD(bool enable)

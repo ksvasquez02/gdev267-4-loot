@@ -11,6 +11,7 @@ public class LootGame : MonoBehaviour
     public int startingHand = 5;
     public Transform anchor;
     public Zone zDraw;
+    public BattleLayout battles;
     public Battle battle;
 
     [Header("Dynamic")]
@@ -39,6 +40,7 @@ public class LootGame : MonoBehaviour
 
         StartTurn(0);
 
+        TestBattle();
         TestBattle();
     }
 
@@ -101,6 +103,8 @@ public class LootGame : MonoBehaviour
 
     private void TestBattle()
     {
+        battle = battles.Add();
+
         CardLoot merchant = DrawUntilSuit("M");
 
         battle.StartBattle(merchant);

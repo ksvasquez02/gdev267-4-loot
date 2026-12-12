@@ -1,0 +1,50 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class BattleLayout : MonoBehaviour
+{
+    [SerializeField]
+    private GameObject battlePrefab;
+
+    public List<Vector2> points = new();
+
+    public List<Battle> battles = new();
+
+    public Battle Add()
+    {
+        GameObject go = Instantiate(battlePrefab, transform);
+        Battle battle = go.GetComponent<Battle>();
+
+        int id = GetNewId();
+        if (id == -1)
+        {
+            id = battles.Count;
+            battles.Add(battle);
+        }
+        else
+        {
+            battles[id] = battle; // Prefer the furthest battle
+        }
+
+        Vector3 pos = go.transform.localPosition;
+        Vector2 point = points[id];
+        pos = new Vector3(point.x, point.y, pos.y);
+        go.transform.localPosition = pos;
+
+        return battle;
+    }
+
+    private int GetNewId()
+    {
+        int id = -1;
+        for (int i = 0; i < battles.Count; i++)
+        {
+            if (battles[i] == null)
+            {
+                id = i;
+                break;
+            }
+        }
+        return id;
+    }
+}
