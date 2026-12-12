@@ -1,35 +1,27 @@
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 
 [RequireComponent(typeof(Deck))]
-[RequireComponent(typeof(JsonParseLayout))]
 public class LootGame : MonoBehaviour
 {
+    [Header("Inscribed")]
+    public List<Player> players;
+    public GameObject prefabPlayerHUD;
+    public int startingHand = 5;
+    public Transform anchor;
+    public Zone zDraw;
+    public Battle battle;
+
     [Header("Dynamic")]
-    public List<PlayerLoot> players;
     public List<CardLoot> drawPile;
     public List<CardLoot> discardPile;
     public List<SeaPile> playArea;
 
-    public int startingHand = 5;
-    public ZoneHand zHand;
-    public Zone zDraw;
-
-    public Battle battle;
-    //public Zone zBattleM;
-    //public Zone zBattlePS;
-
-    private Transform layoutAnchor;
     private Deck deck;
-    private JsonLayout jsonLayout;
 
     void Start()
     {
-        jsonLayout = GetComponent<JsonParseLayout>().layout;
         deck = GetComponent<Deck>();
 
         deck.InitDeck();
@@ -38,7 +30,15 @@ public class LootGame : MonoBehaviour
         drawPile = ConvertCards(deck.cards);
         zDraw.Add(drawPile);
 
-        AddCardToHand();
+        for(int i = 0; i < players.Count; i++)
+        {
+            Player p = players[i];
+            InitPlayer(p, i);
+            AddCardsToHand(p, 6);
+        }
+
+        StartTurn(0);
+
         TestBattle();
     }
 
@@ -53,16 +53,30 @@ public class LootGame : MonoBehaviour
         return cardProsList;
     }
 
-    int count = 0;
-    private void AddCardToHand()
+    private void InitPlayer(Player player, int id)
     {
-        if (count >= startingHand) return;
+        GameObject hud = Instantiate(prefabPlayerHUD, anchor);
+        hud.name += id;
+        player.Init(hud, id);
+    }
+    
+    private void StartTurn(int id)
+    {
+        foreach(Player p in players)
+        {
+            p.DisplayHUD(false);
+        }
 
-        CardLoot drawn = zDraw.Draw();
-        zHand.Add(drawn);
-        count++;
+        Player current = players[id];
+        current.DisplayHUD(true);
+    }
 
-        Invoke(nameof(AddCardToHand), 0.5f);
+    private void AddCardsToHand(Player player, int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            player.hand.Add(Draw());
+        }
     }
 
     private CardLoot Draw()
@@ -93,7 +107,6 @@ public class LootGame : MonoBehaviour
 
         CardLoot pirate1 = DrawUntilSuit("RGBV");
         pirate1.ownerId = 1;
-        char suit = pirate1.suit;
         battle.Add(pirate1);
 
         CardLoot pirate2;
