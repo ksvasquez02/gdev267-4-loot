@@ -3,10 +3,10 @@ using UnityEngine;
 
 public class CardLoot : Card
 {
-    public enum EState { drawpile, hand, play, discard, score }
+    public enum eState { drawpile, hand, play, discard, score }
 
     [Header("Dynamic: CardProspector")]
-    public EState state = EState.drawpile;
+    public eState state = eState.drawpile;
     public int ownerId = -1;
 
     public int layoutId;
@@ -16,6 +16,8 @@ public class CardLoot : Card
     {
         get { return CardSpritesLootSO.SPRITES; }
     }
+
+    public bool IsMerchant { get { return suit == 'M'; } }
 
     public override void Init(char eSuit, int eRank, bool startFaceUp = true)
     {

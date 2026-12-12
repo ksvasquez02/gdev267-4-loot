@@ -10,7 +10,7 @@ public class BattleLayout : MonoBehaviour
 
     public List<Battle> battles = new();
 
-    public Battle Add()
+    public Battle CreateBattle()
     {
         GameObject go = Instantiate(battlePrefab, transform);
         Battle battle = go.GetComponent<Battle>();

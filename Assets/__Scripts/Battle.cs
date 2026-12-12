@@ -50,12 +50,12 @@ public class Battle : MonoBehaviour
 
     public static bool IsValidMerchant(CardLoot card)
     {
-        return card.suit == 'M' && card.rank < 9;
+        return card.IsMerchant && card.rank < 9;
     }
 
     public static bool IsValidPirate(CardLoot card)
     {
-        return card.suit != 'M';
+        return !card.IsMerchant;
     }
 
     public bool IsFleetPlayable(char suit)
@@ -120,7 +120,7 @@ public class Battle : MonoBehaviour
             Fleet fleet = CreateFleet(pirate.suit, pirate.ownerId);
             fleet.pirates.Add(pirate);
             ships.Add(fleet);
-            Debug.Log($"Played pirate {pirate.gameObject.name} in new fleet {fleet.pirates.gameObject.name}");
+            //Debug.Log($"Played pirate {pirate.gameObject.name} in new fleet {fleet.pirates.gameObject.name}");
             return true;
         }
         Debug.Log($"Unable to play pirate {pirate.gameObject.name} in new fleet ");
@@ -134,7 +134,7 @@ public class Battle : MonoBehaviour
         {
             Fleet fleet = ships[fleetId];
             fleet.pirates.Add(pirate);
-            Debug.Log($"Played pirate {pirate.gameObject.name} in fleet {fleet.pirates.gameObject.name}");
+            //Debug.Log($"Played pirate {pirate.gameObject.name} in fleet {fleet.pirates.gameObject.name}");
             return true;
         }
         Debug.Log($"Unable to play pirate {pirate.gameObject.name} in any existing fleet ");

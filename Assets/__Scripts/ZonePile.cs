@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class ZonePile : Zone
 {
+
+    [Header("Pile: Inscribed")]
     public Vector2 stagger = Vector2.zero;
     public int staggerChunk = 1;
 

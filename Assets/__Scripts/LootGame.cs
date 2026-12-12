@@ -10,15 +10,12 @@ public class LootGame : MonoBehaviour
     public GameObject prefabPlayerHUD;
     public int startingHand = 5;
     public Transform anchor;
-    public Zone zDraw;
+    public Zone drawPile;
+    public Zone discardPile;
     public BattleLayout battles;
-    public Battle battle;
 
     [Header("Dynamic")]
-    public List<CardLoot> drawPile;
-    public List<CardLoot> discardPile;
-    public List<SeaPile> playArea;
-
+    public List<CardLoot> deckList;
     private Deck deck;
 
     void Start()
@@ -28,8 +25,8 @@ public class LootGame : MonoBehaviour
         deck.InitDeck();
         Deck.Shuffle(ref deck.cards);
 
-        drawPile = ConvertCards(deck.cards);
-        zDraw.Add(drawPile);
+        deckList = ConvertCards(deck.cards);
+        drawPile.Add(deckList);
 
         for(int i = 0; i < players.Count; i++)
         {
@@ -58,7 +55,7 @@ public class LootGame : MonoBehaviour
     private void InitPlayer(Player player, int id)
     {
         GameObject hud = Instantiate(prefabPlayerHUD, anchor);
-        hud.name += id;
+        hud.name = $"{hud.name}_{id}";
         player.Init(hud, id);
     }
     
@@ -77,48 +74,68 @@ public class LootGame : MonoBehaviour
     {
         for (int i = 0; i < count; i++)
         {
-            player.hand.Add(Draw());
+            player.AddToHand(Draw());
         }
     }
 
     private CardLoot Draw()
     {
-        return zDraw.Draw();
+        return drawPile.Draw();
     }
 
-    private CardLoot DrawUntilSuit(string suits)
+    private CardLoot DrawUntilSuit(string suits, int ownerId = -1)
     {
         List<char> suitList = new(suits.ToCharArray());
         int draws = 1;
+
         CardLoot target = Draw();
-        while (!suitList.Contains(target.suit) && zDraw.Contents.Count > 0)
+        target.ownerId = ownerId;
+
+        while (!suitList.Contains(target.suit) && drawPile.Contents.Count > 0)
         {
-            target.gameObject.SetActive(false);
-            target = zDraw.Draw();
+            Discard(target);
+            //target.gameObject.SetActive(false);
+
+            target = Draw();
+            target.ownerId = ownerId;
+
             draws++;
         }
+
         Debug.Log($"Drew Suit-{suits} in {draws} attempts.");
         return target;
     }
 
+
+    private void Discard(CardLoot card)
+    {
+        if (card.IsMerchant)
+        {
+            if (0 <= card.ownerId && card.ownerId < players.Count)
+            {
+                players[card.ownerId].AddToLoot(card);
+                return;
+            }
+        }
+        discardPile.Add(card);
+    }
+
     private void TestBattle()
     {
-        battle = battles.Add();
+        Battle battle = battles.CreateBattle();
 
-        CardLoot merchant = DrawUntilSuit("M");
+        CardLoot merchant = DrawUntilSuit("M", 0);
 
         battle.StartBattle(merchant);
 
-        CardLoot pirate1 = DrawUntilSuit("RGBV");
-        pirate1.ownerId = 1;
+        CardLoot pirate1 = DrawUntilSuit("RGBV", 0);
         battle.Add(pirate1);
 
         CardLoot pirate2;
 
         for (int i = 0; i < 5; i++)
         {
-            pirate2 = DrawUntilSuit("RGBV");
-            pirate2.ownerId = 1;
+            pirate2 = DrawUntilSuit("RGBV", 0);
             battle.Add(pirate2);
         }
     }

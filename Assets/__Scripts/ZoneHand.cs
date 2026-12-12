@@ -4,7 +4,7 @@ public class ZoneHand : Zone
 {
     private static string ORDER = "RGBVM";
 
-    [Header("Inscribed", order = 2)]
+    [Header("Hand: Inscribed", order = 2)]
     public float gap = 1f;
     public bool isReverse = false;
 

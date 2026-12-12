@@ -19,6 +19,18 @@ public class Player : MonoBehaviour
         loot = hud.GetComponentInChildren<ZonePile>();
     }
 
+    public void AddToHand(CardLoot card)
+    {
+        card.ownerId = id;
+        hand.Add(card);
+    }
+
+    public void AddToLoot(CardLoot card)
+    {
+        card.ownerId = id;
+        loot.Add(card);
+    }
+
     public void DisplayHUD(bool enable)
     {
         hud.SetActive(enable);

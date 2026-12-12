@@ -14,7 +14,7 @@ public class Zone : MonoBehaviour
     [SerializeField]
     protected SortingLayer layer;
     [SerializeField]
-    protected CardLoot.EState cardState = CardLoot.EState.drawpile;
+    protected CardLoot.eState cardState = CardLoot.eState.drawpile;
     [SerializeField]
     protected SortOrder order = SortOrder.stack;
 

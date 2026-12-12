@@ -187,6 +187,60 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &131859775
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 131859776}
+  - component: {fileID: 131859777}
+  m_Layer: 0
+  m_Name: _DiscardPile
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &131859776
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 131859775}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1705091115}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -16, y: -7}
+  m_SizeDelta: {x: 3, y: 4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &131859777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 131859775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6e19bf5adc21fe468dcb5307aeced35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZonePile
+  cardsFaceUp: 1
+  cardState: 0
+  order: 0
+  contents: []
+  stagger: {x: 0, y: 0.5}
+  staggerChunk: 1
 --- !u!1 &241041372
 GameObject:
   m_ObjectHideFlags: 0
@@ -624,6 +678,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1155264673}
+  - {fileID: 131859776}
   - {fileID: 531173674}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -639,7 +694,6 @@ GameObject:
   - component: {fileID: 1787995858}
   - component: {fileID: 1787995857}
   - component: {fileID: 1787995856}
-  - component: {fileID: 1787995855}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -662,32 +716,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 827460513}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1787995855
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1787995853}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e09202bc5d150a148b41cf9c8dfee533, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JsonParseLayout
-  jsonLayoutFile: {fileID: 4900000, guid: 0579412819a174464adf828afde18c5f, type: 3}
-  layout:
-    multiplier: {x: 0, y: 0}
-    slots: []
-    drawPile:
-      x: 0
-      y: 0
-      layer: 
-      xStagger: 0
-    discardPile:
-      x: 0
-      y: 0
-      layer: 
-      xStagger: 0
 --- !u!114 &1787995856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -746,12 +774,10 @@ MonoBehaviour:
   prefabPlayerHUD: {fileID: 6909324229190904235, guid: 59ede5fca1877b348bc875e01b6626cb, type: 3}
   startingHand: 12
   anchor: {fileID: 1705091115}
-  zDraw: {fileID: 1155264674}
+  drawPile: {fileID: 1155264674}
+  discardPile: {fileID: 131859777}
   battles: {fileID: 531173675}
-  battle: {fileID: 0}
-  drawPile: []
-  discardPile: []
-  playArea: []
+  deckList: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
