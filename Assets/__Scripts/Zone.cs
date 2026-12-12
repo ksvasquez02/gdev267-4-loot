@@ -100,7 +100,8 @@ public class Zone : MonoBehaviour
     {
         var rect = GetComponent<RectTransform>();
         Vector3 center = transform.position + (Vector3)rect.rect.center;
+        Vector3 size = rect.rect.size * transform.lossyScale;
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireCube(center, rect.rect.size);
+        Gizmos.DrawWireCube(center, size);
     }
 }
