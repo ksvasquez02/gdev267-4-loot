@@ -83,8 +83,9 @@ public class BattleLayout : MonoBehaviour
     {
         foreach (Battle b in battles)
         {
-            if (b.Arrower == null) continue;
-            b.Arrower.Display(false);
+            if (b.Arrower != null)
+                b.Arrower.Display(false);
+            b.merchantShip.Outliner.DisplayOutline(2, false);
         }
     }
 
@@ -93,6 +94,9 @@ public class BattleLayout : MonoBehaviour
         if (battle == null) return;
         ClearTarget();
         battle.Arrower.Display(true);
+
+        if (battle.merchantShip != null)
+            battle.merchantShip.Outliner.DisplayOutline(2, true);
 
         LootGame.Instance.OnTargetBattle(battle);
     }

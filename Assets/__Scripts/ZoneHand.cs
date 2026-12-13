@@ -26,7 +26,7 @@ public class ZoneHand : Zone
         float slotW = withoutFirst / Mathf.Max(contents.Count - 1, 1); // Ignore first card
         float startX = -Dir * withoutFirst * 0.5f;
 
-        for(int i = 0; i < contents.Count; i++)
+        for (int i = 0; i < contents.Count; i++)
         {
             CardLoot card = contents[i];
             Vector3 pos = Center;
@@ -36,6 +36,8 @@ public class ZoneHand : Zone
 
             card.SetSpriteSortingOrder(-200 + i * 3);
         }
+
+        //LootGame.Instance.OverlayCardsHand();
     }
 
     protected override int CompareLow(CardLoot a, CardLoot b)

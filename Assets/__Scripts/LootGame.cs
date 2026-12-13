@@ -85,6 +85,7 @@ public class LootGame : MonoBehaviour
             p.DisplayHUD(false);
         }
         CurrentPlayer.DisplayHUD(true);
+        OverlayCardsHand();
 
         if (turnDisplay != null)
         {
@@ -92,6 +93,12 @@ public class LootGame : MonoBehaviour
         }
 
         Invoke(nameof(RunTurnIntro), 0.5f);
+    }
+
+    private void RunTurnIntro()
+    {
+        ResolveBattles();
+        turnPhase = TurnPhase.main;
     }
 
     private void ResolveBattles()
@@ -107,12 +114,6 @@ public class LootGame : MonoBehaviour
         {
             sea.TargetBattle(CurrentPlayer.lastTarget);
         }
-    }
-
-    private void RunTurnIntro()
-    {
-        ResolveBattles();
-        turnPhase = TurnPhase.main;
     }
 
     private CardLoot Draw()
@@ -158,6 +159,8 @@ public class LootGame : MonoBehaviour
         {
             case CardLoot.eState.drawpile:
                 CurrentPlayer.AddToHand(Draw());
+                card.Outliner.DisplayOutline(false);
+                OverlayCardsHand();
                 AdvanceTurn();
                 break;
             case CardLoot.eState.hand:
@@ -180,6 +183,7 @@ public class LootGame : MonoBehaviour
         if (card.IsMerchant)
         {
             hand.Remove(card);
+            card.Outliner.DisplayOutline(false);
 
             Battle battle = sea.CreateBattle();
             battle.StartBattle(card);
@@ -197,6 +201,7 @@ public class LootGame : MonoBehaviour
             }
 
             hand.Remove(card);
+            card.Outliner.DisplayOutline(false);
 
             target.Add(card);
 
@@ -208,6 +213,7 @@ public class LootGame : MonoBehaviour
     {
         target = battle;
         CurrentPlayer.lastTarget = target;
+        OverlayCardsHand();
     }
 
     public void AdvanceTurn()
@@ -217,52 +223,105 @@ public class LootGame : MonoBehaviour
             currentTurn -= players.Count;
 
         sea.ClearTarget();
+        target = null;
         StartTurn(currentTurn);
     }
 
-
-    // Test
-
-    private CardLoot DrawUntilSuit(string suits, int ownerId = -1)
+    public void OnCardHighlight(CardLoot card)
     {
-        List<char> suitList = new(suits.ToCharArray());
-        int draws = 1;
+        if (turnPhase != TurnPhase.main) return;
 
-        CardLoot target = Draw();
-        target.ownerId = ownerId;
+        CardLoot topDraw = drawPile.Contents[0];
 
-        while (!suitList.Contains(target.suit) && drawPile.Contents.Count > 0)
+        switch (card.state)
         {
-            Discard(target);
+            case CardLoot.eState.drawpile:
+                if (topDraw != null)
+                    topDraw.Outliner.DisplayOutline(true);
+                break;
 
-            target = Draw();
-            target.ownerId = ownerId;
+            case CardLoot.eState.hand:
+                if (card.ownerId == currentTurn && !card.Outliner.IsOverlay)
+                    card.Outliner.DisplayOutline(true);
+                break;
 
-            draws++;
+            case CardLoot.eState.play:
+                if (!card.IsMerchant)
+                    card.Outliner.DisplayOutline(0, true);
+                break;
+
+            case CardLoot.eState.discard:
+            case CardLoot.eState.score:
+            default:
+                break;
         }
-
-        Debug.Log($"Drew Suit-{suits} in {draws} attempts.");
-        return target;
     }
 
-    private void TestBattle()
+    public void OnBattleHover(bool isOn, Battle battle)
     {
-        Battle battle = sea.CreateBattle();
+        if (isOn && turnPhase != TurnPhase.main) return;
 
-        CardLoot merchant = DrawUntilSuit("M", 0);
+        battle.merchantShip.Outliner.DisplayOutline(1, isOn);
 
-        battle.StartBattle(merchant);
-
-        CardLoot pirate1 = DrawUntilSuit("RGBV", 0);
-        battle.Add(pirate1);
-
-        CardLoot pirate2;
-
-        for (int i = 0; i < 5; i++)
+        foreach(Battle.Fleet fleet in battle.pirateFleets)
         {
-            pirate2 = DrawUntilSuit("RGBV", 0);
-            battle.Add(pirate2);
+            foreach(CardLoot card in fleet.pirates.Contents)
+            {
+                if (card.ownerId == currentTurn)
+                {
+                    card.Outliner.DisplayOutline(1, isOn);
+                }
+            }
         }
+    }
+
+    public void OnCardHighlightOff(CardLoot card)
+    {
+        CardLoot topDraw = drawPile.Contents[0];
+
+        switch (card.state)
+        {
+            case CardLoot.eState.drawpile:
+                if (topDraw != null)
+                    topDraw.Outliner.DisplayOutline(false);
+                break;
+
+            case CardLoot.eState.hand:
+                card.Outliner.DisplayOutline(false);
+                break;
+
+            case CardLoot.eState.play:
+                if (!card.IsMerchant)
+                    card.Outliner.DisplayOutline(0, false);
+                break;
+
+            case CardLoot.eState.discard:
+            case CardLoot.eState.score:
+            default:
+                break;
+        }
+    }
+
+    public void OverlayCardsHand()
+    {
+        Debug.Log("Updating Overlays!");
+        foreach(CardLoot card in CurrentPlayer.hand.Contents)
+        {
+            bool playable = CardIsPlayable(card, target);
+            card.Outliner.DisplayOverlay(!playable);
+        }
+    }
+
+    public bool CardIsPlayable(CardLoot card, Battle target)
+    {
+        if (card.IsMerchant) return true;
+
+        if (target == null)
+        {
+            if (!card.IsMerchant) return false;
+        }
+
+        return target.IsPlayable(card);
     }
 
     public static string PLAYER(int id)

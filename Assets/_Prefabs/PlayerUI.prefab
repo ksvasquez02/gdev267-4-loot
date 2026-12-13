@@ -53,6 +53,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZonePile
   game: {fileID: 0}
   cardsFaceUp: 1
+  layer: Discard
   cardState: 4
   order: 0
   contents: []
@@ -74,7 +75,6 @@ MonoBehaviour:
   mode: 0
   hideZero: 1
   useCardColor: 0
-  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!212 &6146546332711207543
 SpriteRenderer:
   serializedVersion: 2
@@ -184,6 +184,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   game: {fileID: 0}
   cardsFaceUp: 1
+  layer: Target
   cardState: 1
   order: 2
   contents: []

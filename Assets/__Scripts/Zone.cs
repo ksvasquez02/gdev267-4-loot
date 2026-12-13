@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine.Rendering;
 
 [RequireComponent(typeof(RectTransform))]
 public class Zone : MonoBehaviour
@@ -14,7 +16,7 @@ public class Zone : MonoBehaviour
     [SerializeField]
     protected bool cardsFaceUp = true;
     [SerializeField]
-    protected SortingLayer layer;
+    protected string layer;
     [SerializeField]
     protected CardLoot.eState cardState = CardLoot.eState.drawpile;
     [SerializeField]
@@ -42,10 +44,11 @@ public class Zone : MonoBehaviour
     {
         card.gameObject.transform.SetParent(transform, false);
         card.FaceUp = cardsFaceUp;
-        card.SetSpriteSortingLayer(layer.name);
+        card.SetSpriteSortingLayer(layer);
         card.state = cardState;
         //card.zone = this;
-        card.OnCardClicked += OnCardClicked;
+        //card.OnCardClicked += OnCardClicked;
+        AttachEventListeners(card);
 
         switch (order)
         {
@@ -116,7 +119,7 @@ public class Zone : MonoBehaviour
         CardLoot card = contents[index];
         contents.RemoveAt(index);
         OnZoneChange?.Invoke(null);
-        card.OnCardClicked -= OnCardClicked;
+        DettachEventListeners(card);
         Arrange();
         return card;
     }
@@ -140,9 +143,30 @@ public class Zone : MonoBehaviour
         OnZoneChange?.Invoke(null);
     }
 
+    private void AttachEventListeners(CardLoot card)
+    {
+        card.OnCardClicked += OnCardClicked;
+        card.OnCardHoveredEnter += OnCardHoveredEnter;
+        card.OnCardHoveredExit += OnCardHoveredExit;
+    }
+    private void DettachEventListeners(CardLoot card)
+    {
+        card.OnCardClicked -= OnCardClicked;
+        card.OnCardHoveredEnter -= OnCardHoveredEnter;
+        card.OnCardHoveredExit -= OnCardHoveredExit;
+    }
+
     public virtual void OnCardClicked(CardLoot card)
     {
         LootGame.Instance.OnCardClicked(card, this);
+    }
+    public virtual void OnCardHoveredEnter(CardLoot card)
+    {
+        LootGame.Instance.OnCardHighlight(card);
+    }
+    public virtual void OnCardHoveredExit(CardLoot card)
+    {
+        LootGame.Instance.OnCardHighlightOff(card);
     }
 
     private void OnDrawGizmosSelected()

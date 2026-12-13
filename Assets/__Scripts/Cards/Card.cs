@@ -172,9 +172,13 @@ public class Card : MonoBehaviour
             {
                 sr.sortingOrder = order;
             }
-            else if (sr.gameObject.name == "back")
+            else if (sr.gameObject.name == "back" || sr.gameObject.name == "overlay")
             {
                 sr.sortingOrder = order + 2;
+            }
+            else if (sr.gameObject.name == "outline")
+            {
+                sr.sortingOrder = order - 1;
             }
             else
             {

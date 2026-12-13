@@ -1,0 +1,48 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class CardOutliner : MonoBehaviour
+{
+    [SerializeField]
+    private GameObject outline;
+    [SerializeField]
+    private GameObject overlay;
+
+    private bool isOutline = false;
+    private bool isOverlay = false;
+
+    private int outlineCount = 0;
+    
+    public bool isSuspended = false;
+
+    public bool IsOutline { get { return isOutline; } }
+    public bool IsOverlay { get { return isOverlay; } }
+
+    private void Start()
+    {
+        if (!isOutline) outline.SetActive(false);
+        if (!isOverlay) overlay.SetActive(false);
+    }
+
+    public void DisplayOutline(bool toggle = true)
+    {
+        isOutline = toggle;
+        outline.SetActive(toggle);
+    }
+
+    public void DisplayOutline(int priority, bool toggle = true)
+    {
+        if (priority >= outlineCount)
+        {
+            outlineCount = 0;
+            if (toggle) outlineCount = priority;
+            DisplayOutline(toggle);
+        }
+    }
+
+    public void DisplayOverlay(bool toggle = true)
+    {
+        isOverlay = toggle;
+        overlay.SetActive(toggle);
+    }
+}

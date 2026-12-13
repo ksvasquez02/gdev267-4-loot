@@ -52,6 +52,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZonePile
   game: {fileID: 0}
   cardsFaceUp: 1
+  layer: Row2
   cardState: 2
   order: 2
   contents: []
@@ -73,7 +74,6 @@ MonoBehaviour:
   mode: 0
   hideZero: 1
   useCardColor: 1
-  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &776340191914441488
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,6 +126,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZonePile
   game: {fileID: 0}
   cardsFaceUp: 1
+  layer: Row2
   cardState: 2
   order: 2
   contents: []
@@ -147,7 +148,6 @@ MonoBehaviour:
   mode: 0
   hideZero: 1
   useCardColor: 1
-  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1642681005260431343
 GameObject:
   m_ObjectHideFlags: 0
@@ -540,6 +540,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Zone
   game: {fileID: 0}
   cardsFaceUp: 1
+  layer: Row1
   cardState: 2
   order: 0
   contents: []
@@ -732,6 +733,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZonePile
   game: {fileID: 0}
   cardsFaceUp: 1
+  layer: Row2
   cardState: 2
   order: 2
   contents: []
@@ -753,7 +755,6 @@ MonoBehaviour:
   mode: 0
   hideZero: 1
   useCardColor: 1
-  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &5039390939410612008
 GameObject:
   m_ObjectHideFlags: 0
@@ -1182,6 +1183,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZonePile
   game: {fileID: 0}
   cardsFaceUp: 1
+  layer: Row2
   cardState: 2
   order: 2
   contents: []
@@ -1203,7 +1205,6 @@ MonoBehaviour:
   mode: 0
   hideZero: 1
   useCardColor: 1
-  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &8237704353514466142
 GameObject:
   m_ObjectHideFlags: 0
@@ -1317,6 +1318,7 @@ GameObject:
   - component: {fileID: 4184731498211414654}
   - component: {fileID: 8874702400906048473}
   - component: {fileID: 7852739652104812954}
+  - component: {fileID: 1189977975991162118}
   m_Layer: 0
   m_Name: Battle
   m_TagString: Untagged
@@ -1357,7 +1359,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   merchantShip: {fileID: 0}
-  ships: []
+  pirateFleets: []
   merchantZone: {fileID: 5154643284876398727}
   pirateZones:
   - {fileID: 0}
@@ -1378,6 +1380,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   highlight: {fileID: 6514615121194743815}
+--- !u!61 &1189977975991162118
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8946121108629056182}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 6, y: 8}
+  m_EdgeRadius: 0
 --- !u!1001 &305093349804687844
 PrefabInstance:
   m_ObjectHideFlags: 0

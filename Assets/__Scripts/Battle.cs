@@ -58,7 +58,7 @@ public class Battle : MonoBehaviour
         {
             merchantShip = merchant;
             merchantZone.Add(merchant);
-            merchant.OnCardClicked += CardInBattleClicked;
+            //merchant.OnCardClicked += CardInBattleClicked;
             return;
         }
         Debug.LogError("Attempted to add non-merchant card as battle start!");
@@ -66,6 +66,8 @@ public class Battle : MonoBehaviour
 
     public bool IsPlayable(CardLoot pirate)
     {
+        if (merchantShip != null &&IsAdmiral(pirate))
+            return (pirate.ownerId == merchantShip.ownerId);
         int fleetId = FindPlayableFleet(pirate);
         if (fleetId > -1) return true;
         return IsUniqueSuit(pirate.suit);
@@ -96,9 +98,20 @@ public class Battle : MonoBehaviour
         return true;
     }
 
+    private bool IsAdmiral(CardLoot admiral)
+    {
+        if (!admiral.IsFace || admiral.suit != 'M') return false;
+        return true;
+    }
+
     public void Add(CardLoot pirate)
     {
-        if (AddAdmiral(pirate)) return;
+        if (IsAdmiral(pirate))
+        {
+            if (!AddAdmiral(pirate))
+                Debug.LogWarning($"Couldn't add admiral {pirate.gameObject.name} to battle {gameObject.name}!");
+            return;
+        }
 
         int fleetId = FindPlayableFleet(pirate);
         if (fleetId > -1)
@@ -114,8 +127,6 @@ public class Battle : MonoBehaviour
     private bool AddAdmiral(CardLoot admiral)
     {
         if (admiral.ownerId != merchantShip.ownerId) return false;
-        if (!admiral.IsFace || admiral.suit != 'M') return false;
-
         Fleet fleet = new()
         {
             suit = admiral.suit,
@@ -135,7 +146,7 @@ public class Battle : MonoBehaviour
         Fleet fleet = pirateFleets[fleetId];
 
         fleet.pirates.Add(pirate);
-        pirate.OnCardClicked += CardInBattleClicked;
+        //pirate.OnCardClicked += CardInBattleClicked;
 
         if (pirate.IsFace)
         {
@@ -236,7 +247,7 @@ public class Battle : MonoBehaviour
             else
             {
                 Debug.Log($"{LootGame.PLAYER(turn)} lost: Captain is in play ({LootGame.PLAYER(lastCaptain)}).");
-                return true;
+                return false;
             }
         }
 
@@ -263,7 +274,7 @@ public class Battle : MonoBehaviour
         cards.AddRange(ClearPirates());
         foreach (CardLoot card in cards)
         {
-            card.OnCardClicked -= CardInBattleClicked;
+            //card.OnCardClicked -= CardInBattleClicked;
         }
         return cards;
     }
@@ -286,8 +297,17 @@ public class Battle : MonoBehaviour
         return cards;
     }
 
-    private void CardInBattleClicked(CardLoot card)
+
+    private void OnMouseUpAsButton()
     {
         OnBattleClicked?.Invoke(this);
+    }
+    public void OnMouseEnter()
+    {
+        LootGame.Instance.OnBattleHover(true, this);
+    }
+    public void OnMouseExit()
+    {
+        LootGame.Instance.OnBattleHover(false, this);
     }
 }
