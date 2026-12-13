@@ -17,7 +17,7 @@ public class CardLoot : Card
         get { return CardSpritesLootSO.SPRITES; }
     }
 
-    public bool IsMerchant { get { return suit == 'M'; } }
+    public bool IsMerchant { get { return suit == 'M' && rank < 9; } }
 
     public override void Init(char eSuit, int eRank, bool startFaceUp = true)
     {

@@ -94,7 +94,6 @@ public class LootGame : MonoBehaviour
         while (!suitList.Contains(target.suit) && drawPile.Contents.Count > 0)
         {
             Discard(target);
-            //target.gameObject.SetActive(false);
 
             target = Draw();
             target.ownerId = ownerId;

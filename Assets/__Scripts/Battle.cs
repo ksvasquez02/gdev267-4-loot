@@ -39,23 +39,13 @@ public class Battle : MonoBehaviour
 
     public void StartBattle(CardLoot merchant)
     {
-        if (IsValidMerchant(merchant))
+        if (merchant.IsMerchant)
         {
             merchantShip = merchant;
             merchantZone.Add(merchant);
             return;
         }
         Debug.LogError("Attempted to add non-merchant card as battle start!");
-    }
-
-    public static bool IsValidMerchant(CardLoot card)
-    {
-        return card.IsMerchant && card.rank < 9;
-    }
-
-    public static bool IsValidPirate(CardLoot card)
-    {
-        return !card.IsMerchant;
     }
 
     public bool IsFleetPlayable(char suit)

@@ -25,6 +25,9 @@ public class Zone : MonoBehaviour
     public Vector3 Center {  get { return (Vector3)rectTrans.rect.center + transform.position; } }
     public List<CardLoot> Contents { get { return contents; } }
 
+    public delegate void ZoneChangeEvent(CardLoot newCard);
+    public ZoneChangeEvent OnZoneChange;
+
     private void Awake()
     {
         rectTrans = GetComponent<RectTransform>();
@@ -58,6 +61,8 @@ public class Zone : MonoBehaviour
                 contents.Add(card);
                 break;
         }
+
+        OnZoneChange?.Invoke(card);
     }
 
     public virtual void Add(CardLoot card)
@@ -79,6 +84,7 @@ public class Zone : MonoBehaviour
     {
         CardLoot card = contents[0];
         contents.RemoveAt(0);
+        OnZoneChange?.Invoke(null);
         Arrange();
         return card;
     }

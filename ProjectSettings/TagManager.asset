@@ -62,5 +62,8 @@ TagManager:
   - name: Target
     uniqueID: 1125354127
     locked: 0
+  - name: Overlay
+    uniqueID: 1156419623
+    locked: 0
   m_RenderingLayers:
   - Default
