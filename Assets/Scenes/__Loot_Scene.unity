@@ -1180,6 +1180,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1787995854}
   - component: {fileID: 1787995858}
+  - component: {fileID: 1787995859}
   - component: {fileID: 1787995857}
   - component: {fileID: 1787995856}
   m_Layer: 0
@@ -1268,6 +1269,23 @@ MonoBehaviour:
   turnDisplay: {fileID: 1719844399}
   deckList: []
   target: {fileID: 0}
+  _hl: {fileID: 0}
+--- !u!114 &1787995859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1787995853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 644527d35475b9242bbf645dd0c434b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HighlightManager
+  colorFriendly: {r: 0, g: 0.78431374, b: 0.7058824, a: 1}
+  colorEnemy1: {r: 1, g: 0.2705882, b: 0, a: 1}
+  colorEnemy2: {r: 0, g: 0, b: 0, a: 0}
+  colorEnemy3: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -8,15 +8,20 @@ public class CardOutliner : MonoBehaviour
     [SerializeField]
     private GameObject overlay;
 
+    private SpriteRenderer outlineSr;
+
     private bool isOutline = false;
     private bool isOverlay = false;
 
     private int outlineCount = 0;
-    
-    public bool isSuspended = false;
 
     public bool IsOutline { get { return isOutline; } }
     public bool IsOverlay { get { return isOverlay; } }
+
+    private void Awake()
+    {
+        outlineSr = outline.GetComponent<SpriteRenderer>();
+    }
 
     private void Start()
     {
@@ -38,6 +43,11 @@ public class CardOutliner : MonoBehaviour
             if (toggle) outlineCount = priority;
             DisplayOutline(toggle);
         }
+    }
+
+    public void SetOutlineColor(Color color)
+    {
+        outlineSr.color = color;
     }
 
     public void DisplayOverlay(bool toggle = true)

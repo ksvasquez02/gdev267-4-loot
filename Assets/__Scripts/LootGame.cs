@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 
 [RequireComponent(typeof(Deck))]
+[RequireComponent(typeof(HighlightManager))]
 public class LootGame : MonoBehaviour
 {
     public enum TurnPhase { start, main, wait }
@@ -22,17 +23,26 @@ public class LootGame : MonoBehaviour
     public TMP_Text turnDisplay;
 
     [Header("Dynamic")]
-    public List<CardLoot> deckList;
+    [SerializeField]
+    private List<CardLoot> deckList;
     private Deck deck;
     private int currentTurn = 0;
     private TurnPhase turnPhase = TurnPhase.start;
-    public Battle target;
+    [SerializeField]
+    private Battle target;
+    [SerializeField]
+    private HighlightManager _hl;
 
+    public Zone DrawPile { get { return drawPile; } }
+    public TurnPhase Phase { get { return turnPhase; } }
+    public int CurrentTurn { get { return currentTurn; } }
     public Player CurrentPlayer { get { return players[currentTurn]; } }
+    public Battle Target { get { return target; } }
 
     private void Awake()
     {
         Instance = this;
+        _hl = GetComponent<HighlightManager>();
     }
 
     void Start()
@@ -107,6 +117,10 @@ public class LootGame : MonoBehaviour
         {
             if (!b.ResolveBattle(currentTurn)) continue;
             Discard(b.ClearCards());
+            if (b == CurrentPlayer.lastTarget)
+            {
+                CurrentPlayer.lastTarget = null;
+            }
         }
         sea.CleanBattles();
 
@@ -222,94 +236,28 @@ public class LootGame : MonoBehaviour
         if (currentTurn >= players.Count)
             currentTurn -= players.Count;
 
-        sea.ClearTarget();
         target = null;
+        sea.ClearTarget();
         StartTurn(currentTurn);
     }
 
-    public void OnCardHighlight(CardLoot card)
+    public void OnCardHighlight(bool isOn, CardLoot card)
     {
-        if (turnPhase != TurnPhase.main) return;
+        if (isOn && turnPhase != TurnPhase.main) return;
+        if (isOn) _hl.HighlightCard(card);
+        else _hl.HighlightCardOff(card);
 
-        CardLoot topDraw = drawPile.Contents[0];
-
-        switch (card.state)
-        {
-            case CardLoot.eState.drawpile:
-                if (topDraw != null)
-                    topDraw.Outliner.DisplayOutline(true);
-                break;
-
-            case CardLoot.eState.hand:
-                if (card.ownerId == currentTurn && !card.Outliner.IsOverlay)
-                    card.Outliner.DisplayOutline(true);
-                break;
-
-            case CardLoot.eState.play:
-                if (!card.IsMerchant)
-                    card.Outliner.DisplayOutline(0, true);
-                break;
-
-            case CardLoot.eState.discard:
-            case CardLoot.eState.score:
-            default:
-                break;
-        }
     }
 
     public void OnBattleHover(bool isOn, Battle battle)
     {
         if (isOn && turnPhase != TurnPhase.main) return;
-
-        battle.merchantShip.Outliner.DisplayOutline(1, isOn);
-
-        foreach(Battle.Fleet fleet in battle.pirateFleets)
-        {
-            foreach(CardLoot card in fleet.pirates.Contents)
-            {
-                if (card.ownerId == currentTurn)
-                {
-                    card.Outliner.DisplayOutline(1, isOn);
-                }
-            }
-        }
-    }
-
-    public void OnCardHighlightOff(CardLoot card)
-    {
-        CardLoot topDraw = drawPile.Contents[0];
-
-        switch (card.state)
-        {
-            case CardLoot.eState.drawpile:
-                if (topDraw != null)
-                    topDraw.Outliner.DisplayOutline(false);
-                break;
-
-            case CardLoot.eState.hand:
-                card.Outliner.DisplayOutline(false);
-                break;
-
-            case CardLoot.eState.play:
-                if (!card.IsMerchant)
-                    card.Outliner.DisplayOutline(0, false);
-                break;
-
-            case CardLoot.eState.discard:
-            case CardLoot.eState.score:
-            default:
-                break;
-        }
+        _hl.HighlightBattle(isOn, battle);
     }
 
     public void OverlayCardsHand()
     {
-        Debug.Log("Updating Overlays!");
-        foreach(CardLoot card in CurrentPlayer.hand.Contents)
-        {
-            bool playable = CardIsPlayable(card, target);
-            card.Outliner.DisplayOverlay(!playable);
-        }
+        _hl.OverlayCardsHand();
     }
 
     public bool CardIsPlayable(CardLoot card, Battle target)

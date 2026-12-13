@@ -162,11 +162,11 @@ public class Zone : MonoBehaviour
     }
     public virtual void OnCardHoveredEnter(CardLoot card)
     {
-        LootGame.Instance.OnCardHighlight(card);
+        LootGame.Instance.OnCardHighlight(true, card);
     }
     public virtual void OnCardHoveredExit(CardLoot card)
     {
-        LootGame.Instance.OnCardHighlightOff(card);
+        LootGame.Instance.OnCardHighlight(false, card);
     }
 
     private void OnDrawGizmosSelected()
