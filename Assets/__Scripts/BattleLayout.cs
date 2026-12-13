@@ -31,6 +31,8 @@ public class BattleLayout : MonoBehaviour
         pos = new Vector3(point.x, point.y, pos.y);
         go.transform.localPosition = pos;
 
+        battle.OnBattleClicked += TargetBattle;
+
         return battle;
     }
 
@@ -46,5 +48,18 @@ public class BattleLayout : MonoBehaviour
             }
         }
         return id;
+    }
+
+    public void TargetBattle(Battle battle)
+    {
+        if (battle == null) return;
+        foreach(Battle b in battles)
+        {
+            if (b.Arrower == null) continue;
+            b.Arrower.Display(false);
+        }
+        battle.Arrower.Display(true);
+
+        LootGame.Instance.OnTargetBattle(battle);
     }
 }

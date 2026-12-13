@@ -56,7 +56,6 @@ public class PileScore : MonoBehaviour
 
     private void Start()
     {
-        //color = scoreText.color;
         Display();
     }
 
@@ -80,8 +79,6 @@ public class PileScore : MonoBehaviour
     {
         if (useCardColor && newCard != null)
         {
-            Debug.Log(newCard.color);
-            Debug.Log(newCard.colS);
             color = newCard.color;
         }
         Display();

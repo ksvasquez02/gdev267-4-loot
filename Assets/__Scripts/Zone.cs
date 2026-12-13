@@ -6,6 +6,7 @@ public class Zone : MonoBehaviour
 {
     public enum SortOrder { stack, queue, lowValue, highValue }
 
+    public LootGame game;
     protected RectTransform rectTrans;
 
     [Header("Inscribed")]
@@ -27,6 +28,7 @@ public class Zone : MonoBehaviour
 
     public delegate void ZoneChangeEvent(CardLoot newCard);
     public ZoneChangeEvent OnZoneChange;
+    public ZoneChangeEvent OnZoneClick;
 
     private void Awake()
     {
@@ -39,6 +41,8 @@ public class Zone : MonoBehaviour
         card.FaceUp = cardsFaceUp;
         card.SetSpriteSortingLayer(layer.name);
         card.state = cardState;
+        //card.zone = this;
+        card.OnCardClicked += OnCardClicked;
 
         switch (order)
         {
@@ -82,9 +86,23 @@ public class Zone : MonoBehaviour
 
     public virtual CardLoot Draw()
     {
-        CardLoot card = contents[0];
-        contents.RemoveAt(0);
+        CardLoot card = RemoveAt(0);
+        return card;
+    }
+
+    public virtual CardLoot Remove(CardLoot card)
+    {
+        int index = contents.IndexOf(card);
+        RemoveAt(index);
+        return card;
+    }
+
+    private CardLoot RemoveAt(int index)
+    {
+        CardLoot card = contents[index];
+        contents.RemoveAt(index);
         OnZoneChange?.Invoke(null);
+        card.OnCardClicked -= OnCardClicked;
         Arrange();
         return card;
     }
@@ -100,6 +118,11 @@ public class Zone : MonoBehaviour
         {
             card.transform.position = transform.position;
         }
+    }
+
+    public virtual void OnCardClicked(CardLoot card)
+    {
+        LootGame.Instance.OnCardClicked(card, this);
     }
 
     private void OnDrawGizmosSelected()

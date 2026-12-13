@@ -50,8 +50,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6e19bf5adc21fe468dcb5307aeced35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZonePile
+  game: {fileID: 0}
   cardsFaceUp: 1
-  cardState: 0
+  cardState: 4
   order: 0
   contents: []
   stagger: {x: 0, y: 0.05}
@@ -70,6 +71,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PileScore
   scoreText: {fileID: 3924134690417306419}
   mode: 0
+  hideZero: 1
+  useCardColor: 0
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1648085015883661014
 GameObject:
   m_ObjectHideFlags: 0
@@ -118,6 +122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ec5dc04d62fd6c45afda120c1b6ba01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  game: {fileID: 0}
   cardsFaceUp: 1
   cardState: 1
   order: 2

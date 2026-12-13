@@ -5,6 +5,8 @@ using UnityEngine;
 [RequireComponent(typeof(Deck))]
 public class LootGame : MonoBehaviour
 {
+    public static LootGame Instance { get; private set; }
+
     [Header("Inscribed")]
     public List<Player> players;
     public GameObject prefabPlayerHUD;
@@ -17,6 +19,15 @@ public class LootGame : MonoBehaviour
     [Header("Dynamic")]
     public List<CardLoot> deckList;
     private Deck deck;
+    private int currentTurn = 0;
+    public Battle target;
+
+    public Player CurrentPlayer { get { return players[currentTurn]; } }
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     void Start()
     {
@@ -32,13 +43,12 @@ public class LootGame : MonoBehaviour
         {
             Player p = players[i];
             InitPlayer(p, i);
-            AddCardsToHand(p, 6);
         }
 
         StartTurn(0);
 
-        TestBattle();
-        TestBattle();
+        //TestBattle();
+        //TestBattle();
     }
 
     private List<CardLoot> ConvertCards(List<Card> cardList)
@@ -57,6 +67,7 @@ public class LootGame : MonoBehaviour
         GameObject hud = Instantiate(prefabPlayerHUD, anchor);
         hud.name = $"{hud.name}_{id}";
         player.Init(hud, id);
+        player.AddToHand(Draw(6));
     }
     
     private void StartTurn(int id)
@@ -66,22 +77,86 @@ public class LootGame : MonoBehaviour
             p.DisplayHUD(false);
         }
 
-        Player current = players[id];
-        current.DisplayHUD(true);
-    }
-
-    private void AddCardsToHand(Player player, int count)
-    {
-        for (int i = 0; i < count; i++)
-        {
-            player.AddToHand(Draw());
-        }
+        currentTurn = id;
+        CurrentPlayer.DisplayHUD(true);
     }
 
     private CardLoot Draw()
     {
         return drawPile.Draw();
     }
+
+    private List<CardLoot> Draw(int count)
+    {
+        List<CardLoot> cards = new();
+        for (int i = 0; i < count; i++)
+        {
+            cards.Add(Draw());
+        }
+        return cards;
+    }
+
+    private void Discard(CardLoot card)
+    {
+        if (card.IsMerchant)
+        {
+            if (0 <= card.ownerId && card.ownerId < players.Count)
+            {
+                players[card.ownerId].AddToLoot(card);
+                return;
+            }
+        }
+        discardPile.Add(card);
+    }
+
+    public void OnCardClicked(CardLoot card, Zone zone)
+    {
+        switch (card.state)
+        {
+            case CardLoot.eState.drawpile:
+                CurrentPlayer.AddToHand(Draw());
+                break;
+            case CardLoot.eState.hand:
+                PlayCardFromHand(card, zone);
+                break;
+            case CardLoot.eState.play:
+            case CardLoot.eState.discard:
+            case CardLoot.eState.score:
+            default:
+                break;
+        }
+    }
+
+    private void PlayCardFromHand(CardLoot card, Zone zone)
+    {
+        if (card.IsMerchant)
+        {
+            zone.Remove(card);
+            Battle battle = battles.CreateBattle();
+            battle.StartBattle(card);
+            battles.TargetBattle(battle);
+        }
+        else if (target != null)
+        {
+            if (target.IsPlayable(card))
+            {
+                zone.Remove(card);
+                target.Add(card);
+            }
+            else
+            {
+                Debug.LogWarning($"Can't play card {card.gameObject.name} to battle {target.gameObject.name}");
+            }
+        }
+    }
+
+    public void OnTargetBattle(Battle battle)
+    {
+        target = battle;
+    }
+
+
+    // Test
 
     private CardLoot DrawUntilSuit(string suits, int ownerId = -1)
     {
@@ -103,20 +178,6 @@ public class LootGame : MonoBehaviour
 
         Debug.Log($"Drew Suit-{suits} in {draws} attempts.");
         return target;
-    }
-
-
-    private void Discard(CardLoot card)
-    {
-        if (card.IsMerchant)
-        {
-            if (0 <= card.ownerId && card.ownerId < players.Count)
-            {
-                players[card.ownerId].AddToLoot(card);
-                return;
-            }
-        }
-        discardPile.Add(card);
     }
 
     private void TestBattle()

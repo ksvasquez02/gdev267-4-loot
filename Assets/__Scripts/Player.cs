@@ -25,6 +25,14 @@ public class Player : MonoBehaviour
         hand.Add(card);
     }
 
+    public void AddToHand(List<CardLoot> cards)
+    {
+        foreach(CardLoot card in cards) 
+        {
+            AddToHand(card);
+        }
+    }
+
     public void AddToLoot(CardLoot card)
     {
         card.ownerId = id;

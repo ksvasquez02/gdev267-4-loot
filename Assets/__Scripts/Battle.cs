@@ -21,20 +21,29 @@ public class Battle : MonoBehaviour
     [SerializeField]
     private Zone[] pirateZones = new Zone[4];
 
+    [SerializeField]
+    private Arrower arrower;
+
+    public Arrower Arrower { get { return arrower; } }
+
+    public delegate void BattleEvent(Battle battle);
+    public BattleEvent OnBattleClicked;
+
     private void Awake()
     {
-        for(int i = 1; i < transform.childCount && i <= 4; i++)
+        for (int i = 1; i < transform.childCount && i <= 4; i++)
         {
             Transform child = transform.GetChild(i);
             GameObject go = child.gameObject;
             if (go.TryGetComponent(out Zone childZone))
             {
-                if (childZone != null)
-                {
-                    pirateZones[i - 1] = childZone;
-                }
+                if (childZone == null) continue;
+                pirateZones[i - 1] = childZone;
             }
         }
+
+        if (arrower == null)
+            TryGetComponent(out arrower);
     }
 
     public void StartBattle(CardLoot merchant)
@@ -43,24 +52,20 @@ public class Battle : MonoBehaviour
         {
             merchantShip = merchant;
             merchantZone.Add(merchant);
+            merchant.OnCardClicked += CardInBattleClicked;
             return;
         }
         Debug.LogError("Attempted to add non-merchant card as battle start!");
     }
 
-    public bool IsFleetPlayable(char suit)
+    public bool IsPlayable(CardLoot pirate)
     {
-        foreach (Fleet fleet in ships)
-        {
-            if (fleet.suit == suit)
-            {
-                return false;
-            }
-        }
-        return true;
+        int fleetId = FindPlayableFleet(pirate);
+        if (fleetId > -1) return true;
+        return IsFleetPlayable(pirate.suit);
     }
 
-    public int IsPiratePlayable(CardLoot pirate)
+    private int FindPlayableFleet(CardLoot pirate)
     {
         char suit = pirate.suit;
         int playerId = pirate.ownerId;
@@ -74,6 +79,52 @@ public class Battle : MonoBehaviour
             }
         }
         return -1;
+    }
+    private bool IsFleetPlayable(char suit)
+    {
+        foreach (Fleet fleet in ships)
+        {
+            if (fleet.suit == suit) return false;
+        }
+        return true;
+    }
+
+    public void Add(CardLoot pirate)
+    {
+        int fleetId = FindPlayableFleet(pirate);
+        if (fleetId > -1)
+        {
+            AddPirate(pirate, fleetId);
+        }
+        else
+        {
+            AddFleet(pirate);
+        }
+    }
+
+    public bool AddPirate(CardLoot pirate, int fleetId)
+    {
+        if (fleetId <= -1) return false;
+
+        Fleet fleet = ships[fleetId];
+
+        fleet.pirates.Add(pirate);
+        pirate.OnCardClicked += CardInBattleClicked;
+
+        return true;
+    }
+
+    public bool AddFleet(CardLoot pirate)
+    {
+        bool isValid = IsFleetPlayable(pirate.suit);
+        if (isValid)
+        {
+            Fleet fleet = CreateFleet(pirate.suit, pirate.ownerId);
+            ships.Add(fleet);
+            return AddPirate(pirate, ships.Count - 1);
+        }
+        Debug.Log($"Unable to play pirate {pirate.gameObject.name} in new fleet ");
+        return false;
     }
 
     private Fleet CreateFleet(char suit, int playerId)
@@ -89,45 +140,13 @@ public class Battle : MonoBehaviour
         return newFleet;
     }
 
-    public void Add(CardLoot pirate)
+    private void CardInBattleClicked(CardLoot card)
     {
-        int fleetId = IsPiratePlayable(pirate);
-        if (fleetId > -1)
-        {
-            AddPirate(pirate);
-        }
-        else
-        {
-            AddFleet(pirate);
-        }
+        OnBattleClicked?.Invoke(this);
     }
 
-    public bool AddFleet(CardLoot pirate)
+    public void OnMouseUpAsButton()
     {
-        bool isValid = IsFleetPlayable(pirate.suit);
-        if (isValid)
-        {
-            Fleet fleet = CreateFleet(pirate.suit, pirate.ownerId);
-            fleet.pirates.Add(pirate);
-            ships.Add(fleet);
-            //Debug.Log($"Played pirate {pirate.gameObject.name} in new fleet {fleet.pirates.gameObject.name}");
-            return true;
-        }
-        Debug.Log($"Unable to play pirate {pirate.gameObject.name} in new fleet ");
-        return false;
-    }
-
-    public bool AddPirate(CardLoot pirate)
-    {
-        int fleetId = IsPiratePlayable(pirate);
-        if (fleetId > -1)
-        {
-            Fleet fleet = ships[fleetId];
-            fleet.pirates.Add(pirate);
-            //Debug.Log($"Played pirate {pirate.gameObject.name} in fleet {fleet.pirates.gameObject.name}");
-            return true;
-        }
-        Debug.Log($"Unable to play pirate {pirate.gameObject.name} in any existing fleet ");
-        return false;
+        OnBattleClicked?.Invoke(this);
     }
 }

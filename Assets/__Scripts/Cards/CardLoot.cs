@@ -9,8 +9,10 @@ public class CardLoot : Card
     public eState state = eState.drawpile;
     public int ownerId = -1;
 
-    public int layoutId;
-    public JsonLayoutSlot layoutSlot;
+    public Zone zone;
+
+    public delegate void CardEvent(CardLoot card);
+    public CardEvent OnCardClicked;
 
     protected override CardSpriteData CardSprites
     {
@@ -31,6 +33,6 @@ public class CardLoot : Card
 
     public override void OnMouseUpAsButton()
     {
-
+        OnCardClicked?.Invoke(this);
     }
 }
