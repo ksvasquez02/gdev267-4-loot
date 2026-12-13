@@ -50,14 +50,48 @@ public class BattleLayout : MonoBehaviour
         return id;
     }
 
-    public void TargetBattle(Battle battle)
+    public bool[] ResolveBattles(int playerId)
     {
-        if (battle == null) return;
-        foreach(Battle b in battles)
+        bool[] results = new bool[battles.Count];
+        for (int i = 0; i < battles.Count; i++)
+        {
+            if (battles[i] == null)
+            {
+                results[i] = false;
+                continue;
+            }
+            bool res = battles[i].ResolveBattle(playerId);
+            results[i] = res;
+        }
+        return results;
+    }
+    
+    public void CleanBattles()
+    {
+        for (int i = 0; i < battles.Count; i++)
+        {
+            Battle b = battles[i];
+            if (b.merchantShip == null)
+            {
+                Destroy(b.gameObject);
+                battles.RemoveAt(i);
+            }
+        }
+    }
+
+    public void ClearTarget()
+    {
+        foreach (Battle b in battles)
         {
             if (b.Arrower == null) continue;
             b.Arrower.Display(false);
         }
+    }
+
+    public void TargetBattle(Battle battle)
+    {
+        if (battle == null) return;
+        ClearTarget();
         battle.Arrower.Display(true);
 
         LootGame.Instance.OnTargetBattle(battle);

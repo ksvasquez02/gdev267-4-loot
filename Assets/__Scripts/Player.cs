@@ -10,6 +10,10 @@ public class Player : MonoBehaviour
     public ZoneHand hand;
     public ZonePile loot;
 
+    public Battle lastTarget;
+
+    public bool hasAction = false;
+
     public void Init(GameObject hud, int id)
     {
         this.hud = hud;

@@ -13,8 +13,13 @@ public class Battle : MonoBehaviour
         public Zone pirates;
     }
 
+    public struct Power
+    {
+        public int shipPower;
+    }
+
     public CardLoot merchantShip;
-    public List<Fleet> ships = new();
+    public List<Fleet> pirateFleets = new();
 
     [SerializeField]
     private Zone merchantZone;
@@ -23,6 +28,7 @@ public class Battle : MonoBehaviour
 
     [SerializeField]
     private Arrower arrower;
+    private int lastCaptain = -1;
 
     public Arrower Arrower { get { return arrower; } }
 
@@ -62,7 +68,7 @@ public class Battle : MonoBehaviour
     {
         int fleetId = FindPlayableFleet(pirate);
         if (fleetId > -1) return true;
-        return IsFleetPlayable(pirate.suit);
+        return IsUniqueSuit(pirate.suit);
     }
 
     private int FindPlayableFleet(CardLoot pirate)
@@ -70,9 +76,9 @@ public class Battle : MonoBehaviour
         char suit = pirate.suit;
         int playerId = pirate.ownerId;
 
-        for (int i = 0; i < ships.Count; i++)
+        for (int i = 0; i < pirateFleets.Count; i++)
         {
-            Fleet fleet = ships[i];
+            Fleet fleet = pirateFleets[i];
             if (fleet.suit == suit && fleet.playerId == playerId)
             {
                 return i;
@@ -80,9 +86,10 @@ public class Battle : MonoBehaviour
         }
         return -1;
     }
-    private bool IsFleetPlayable(char suit)
+    
+    private bool IsUniqueSuit(char suit)
     {
-        foreach (Fleet fleet in ships)
+        foreach (Fleet fleet in pirateFleets)
         {
             if (fleet.suit == suit) return false;
         }
@@ -91,6 +98,8 @@ public class Battle : MonoBehaviour
 
     public void Add(CardLoot pirate)
     {
+        if (AddAdmiral(pirate)) return;
+
         int fleetId = FindPlayableFleet(pirate);
         if (fleetId > -1)
         {
@@ -102,34 +111,56 @@ public class Battle : MonoBehaviour
         }
     }
 
-    public bool AddPirate(CardLoot pirate, int fleetId)
+    private bool AddAdmiral(CardLoot admiral)
+    {
+        if (admiral.ownerId != merchantShip.ownerId) return false;
+        if (!admiral.IsFace || admiral.suit != 'M') return false;
+
+        Fleet fleet = new()
+        {
+            suit = admiral.suit,
+            dir = -1,
+            playerId = admiral.ownerId,
+            pirates = merchantZone
+        };
+        pirateFleets.Add(fleet);
+
+        return AddPirate(admiral, pirateFleets.Count - 1);
+    }
+
+    private bool AddPirate(CardLoot pirate, int fleetId)
     {
         if (fleetId <= -1) return false;
 
-        Fleet fleet = ships[fleetId];
+        Fleet fleet = pirateFleets[fleetId];
 
         fleet.pirates.Add(pirate);
         pirate.OnCardClicked += CardInBattleClicked;
 
+        if (pirate.IsFace)
+        {
+            SetLastCaptain(fleet);
+        }
+
         return true;
     }
 
-    public bool AddFleet(CardLoot pirate)
+    private bool AddFleet(CardLoot pirate)
     {
-        bool isValid = IsFleetPlayable(pirate.suit);
+        bool isValid = IsUniqueSuit(pirate.suit);
         if (isValid)
         {
             Fleet fleet = CreateFleet(pirate.suit, pirate.ownerId);
-            ships.Add(fleet);
-            return AddPirate(pirate, ships.Count - 1);
+            pirateFleets.Add(fleet);
+            return AddPirate(pirate, pirateFleets.Count - 1);
         }
-        Debug.Log($"Unable to play pirate {pirate.gameObject.name} in new fleet ");
+        Debug.LogWarning($"Unable to play pirate {pirate.gameObject.name} in new fleet ");
         return false;
     }
 
     private Fleet CreateFleet(char suit, int playerId)
     {
-        int dir = ships.Count;
+        int dir = pirateFleets.Count;
         Fleet newFleet = new()
         {
             suit = suit,
@@ -140,12 +171,122 @@ public class Battle : MonoBehaviour
         return newFleet;
     }
 
-    private void CardInBattleClicked(CardLoot card)
+    private void SetLastCaptain(Fleet fleet)
     {
-        OnBattleClicked?.Invoke(this);
+        lastCaptain = fleet.playerId;
+
+        // Update display
+        foreach(Fleet f in pirateFleets)
+        {
+            if (f.suit == fleet.suit) continue;
+            f.pirates.ChangeLabel("");
+        }
+        fleet.pirates.ChangeLabel("Star");
     }
 
-    public void OnMouseUpAsButton()
+    public Dictionary<int,int> CalculateFleetPowers()
+    {
+        Dictionary<int, int> playerPowers = new();
+
+        foreach (Fleet fleet in pirateFleets)
+        {
+            int id = fleet.playerId;
+
+            if (!playerPowers.ContainsKey(id))
+            {
+                playerPowers.Add(id, 0);
+            }
+
+            int power = playerPowers[id];
+            foreach (CardLoot pirate in fleet.pirates.Contents)
+            {
+                if (!pirate.IsFace) power += pirate.rank;
+            }
+            playerPowers[id] = power;
+        }
+
+        return playerPowers;
+    }
+
+    public bool ResolveBattle(int turn)
+    {
+        // Calculate strengths of all players
+        Dictionary<int, int> playerPowers = CalculateFleetPowers();
+
+        // If no players contested the ship, WIN
+        if (playerPowers.Keys.Count <= 0 && merchantShip.ownerId == turn)
+        {
+            Debug.Log($"{LootGame.PLAYER(turn)} won: No contest!");
+            return true;
+        }
+
+        // If the current player isn't in this battle, LOSE
+        if (!playerPowers.ContainsKey(turn)) return false;
+
+        // If there is a captain/admiral in play...
+        if (lastCaptain > -1)
+        {
+            // If the current player has played the most recent captain, WIN
+            if (lastCaptain == turn)
+            {
+                Debug.Log($"{LootGame.PLAYER(turn)} won: Played the last captain!");
+                return true;
+            }
+            // Otherwise, automatic LOSE
+            else
+            {
+                Debug.Log($"{LootGame.PLAYER(turn)} lost: Captain is in play ({LootGame.PLAYER(lastCaptain)}).");
+                return true;
+            }
+        }
+
+        // Check if any opponent has equal or higher power...
+        int turnPower = playerPowers[turn];
+        foreach (var kvp in playerPowers)
+        {
+            // If any do, current player LOSES
+            if (kvp.Value >= turnPower && kvp.Key != turn)
+            {
+                Debug.Log($"{LootGame.PLAYER(turn)} lost: {turnPower} vs {kvp.Value} ({LootGame.PLAYER(kvp.Key)}).");
+                return false;
+            }
+        }
+        // Otherwise, current player WINS
+        Debug.Log($"{LootGame.PLAYER(turn)} won: {turnPower}!");
+        return true;
+    }
+
+    public List<CardLoot> ClearCards()
+    {
+        List<CardLoot> cards = new();
+        cards.AddRange(ClearMerchant());
+        cards.AddRange(ClearPirates());
+        foreach (CardLoot card in cards)
+        {
+            card.OnCardClicked -= CardInBattleClicked;
+        }
+        return cards;
+    }
+
+    private List<CardLoot> ClearMerchant()
+    {
+        List<CardLoot> cards = merchantZone.DrawAll();
+        merchantShip = null;
+        return cards;
+    }
+
+    private List<CardLoot> ClearPirates()
+    {
+        List<CardLoot> cards = new();
+        foreach (Zone z in pirateZones)
+        {
+            cards.AddRange(z.DrawAll());
+        }
+        pirateFleets.Clear();
+        return cards;
+    }
+
+    private void CardInBattleClicked(CardLoot card)
     {
         OnBattleClicked?.Invoke(this);
     }

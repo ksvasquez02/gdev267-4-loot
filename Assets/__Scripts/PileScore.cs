@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 [RequireComponent(typeof(Zone))]
 public class PileScore : MonoBehaviour
@@ -14,7 +15,6 @@ public class PileScore : MonoBehaviour
     [SerializeField]
     private bool useCardColor = false;
 
-    [SerializeField]
     private Color color = Color.white;
 
     public int Score
@@ -22,9 +22,9 @@ public class PileScore : MonoBehaviour
         get
         {
             int score = 0;
-            foreach(Card c in _zone.Contents)
+            foreach(CardLoot c in _zone.Contents)
             {
-                score += c.rank;
+                if (!c.IsFace) score += c.rank;
             }
             return score;
         }
@@ -61,13 +61,16 @@ public class PileScore : MonoBehaviour
 
     private void Display()
     {
-        if (hideZero && Value == 0)
+        string suffix = GetSuffix(_zone.Label);
+
+        if (hideZero && Value == 0 && suffix == null)
         {
             scoreText.SetText("");
             return;
         }
 
-        scoreText.SetText("{0}", Value);
+        string text = $"{Value}{suffix ?? ""}";
+        scoreText.SetText(text);
 
         if (useCardColor)
         {
@@ -81,6 +84,16 @@ public class PileScore : MonoBehaviour
         {
             color = newCard.color;
         }
+
         Display();
+    }
+
+    private string GetSuffix(string label)
+    {
+        switch (label)
+        {
+            case "Star": return "\n*!*";
+            default: return null;
+        }
     }
 }

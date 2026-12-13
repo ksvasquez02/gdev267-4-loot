@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class Zone : MonoBehaviour
 {
     public enum SortOrder { stack, queue, lowValue, highValue }
+    public enum Labels { star, player }
 
     public LootGame game;
     protected RectTransform rectTrans;
@@ -22,9 +23,11 @@ public class Zone : MonoBehaviour
     [Header("Dynamic", order=10)]
     [SerializeField]
     protected List<CardLoot> contents = new();
+    private string label;
 
     public Vector3 Center {  get { return (Vector3)rectTrans.rect.center + transform.position; } }
     public List<CardLoot> Contents { get { return contents; } }
+    public string Label { get { return label; } }
 
     public delegate void ZoneChangeEvent(CardLoot newCard);
     public ZoneChangeEvent OnZoneChange;
@@ -90,6 +93,17 @@ public class Zone : MonoBehaviour
         return card;
     }
 
+    public virtual List<CardLoot> DrawAll()
+    {
+        List<CardLoot> cards = new();
+        while (contents.Count > 0)
+        {
+            cards.Add(RemoveAt(0));
+        }
+        return cards;
+    }
+
+
     public virtual CardLoot Remove(CardLoot card)
     {
         int index = contents.IndexOf(card);
@@ -118,6 +132,12 @@ public class Zone : MonoBehaviour
         {
             card.transform.position = transform.position;
         }
+    }
+
+    public virtual void ChangeLabel(string label)
+    {
+        this.label = label;
+        OnZoneChange?.Invoke(null);
     }
 
     public virtual void OnCardClicked(CardLoot card)
