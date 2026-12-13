@@ -15,7 +15,7 @@ public class HighlightManager : MonoBehaviour
     private LootGame Game { get { return LootGame.Instance; } }
     private int CurrentTurn { get { return Game.CurrentTurn; } }
 
-    private void ColorOutline(CardLoot card)
+    public void ColorOutline(CardLoot card)
     {
         if (card.ownerId == CurrentTurn)
         {
@@ -103,7 +103,6 @@ public class HighlightManager : MonoBehaviour
 
     public void OverlayCardsHand()
     {
-        Debug.Log("Updating Overlays!");
         foreach (CardLoot card in Game.CurrentPlayer.hand.Contents)
         {
             bool playable = Game.CardIsPlayable(card, Game.Target);

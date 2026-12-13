@@ -95,9 +95,6 @@ public class BattleLayout : MonoBehaviour
         ClearTarget();
         battle.Arrower.Display(true);
 
-        if (battle.merchantShip != null)
-            battle.merchantShip.Outliner.DisplayOutline(2, true);
-
         LootGame.Instance.OnTargetBattle(battle);
     }
 }

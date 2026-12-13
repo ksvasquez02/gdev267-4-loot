@@ -8,7 +8,7 @@ using UnityEngine;
 public class LootGame : MonoBehaviour
 {
     public enum TurnPhase { start, main, wait }
-    public static string[] ALIASES = { "Ahoy", "Booty", "Chest", "Davey Jones" };
+    public static string[] ALIASES = { "Ahoy", "Booty", "Cutlass", "Davey Jones" };
 
     public static LootGame Instance { get; private set; }
 
@@ -31,7 +31,7 @@ public class LootGame : MonoBehaviour
     [SerializeField]
     private Battle target;
     [SerializeField]
-    private HighlightManager _hl;
+    private HighlightManager _highLight;
 
     public Zone DrawPile { get { return drawPile; } }
     public TurnPhase Phase { get { return turnPhase; } }
@@ -42,7 +42,7 @@ public class LootGame : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        _hl = GetComponent<HighlightManager>();
+        _highLight = GetComponent<HighlightManager>();
     }
 
     void Start()
@@ -227,6 +227,13 @@ public class LootGame : MonoBehaviour
     {
         target = battle;
         CurrentPlayer.lastTarget = target;
+
+        if (battle.merchantShip != null)
+        {
+            _highLight.ColorOutline(battle.merchantShip);
+            battle.merchantShip.Outliner.DisplayOutline(2, true);
+        }
+
         OverlayCardsHand();
     }
 
@@ -244,20 +251,20 @@ public class LootGame : MonoBehaviour
     public void OnCardHighlight(bool isOn, CardLoot card)
     {
         if (isOn && turnPhase != TurnPhase.main) return;
-        if (isOn) _hl.HighlightCard(card);
-        else _hl.HighlightCardOff(card);
+        if (isOn) _highLight.HighlightCard(card);
+        else _highLight.HighlightCardOff(card);
 
     }
 
     public void OnBattleHover(bool isOn, Battle battle)
     {
         if (isOn && turnPhase != TurnPhase.main) return;
-        _hl.HighlightBattle(isOn, battle);
+        _highLight.HighlightBattle(isOn, battle);
     }
 
     public void OverlayCardsHand()
     {
-        _hl.OverlayCardsHand();
+        _highLight.OverlayCardsHand();
     }
 
     public bool CardIsPlayable(CardLoot card, Battle target)

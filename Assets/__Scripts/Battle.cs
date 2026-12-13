@@ -58,7 +58,6 @@ public class Battle : MonoBehaviour
         {
             merchantShip = merchant;
             merchantZone.Add(merchant);
-            //merchant.OnCardClicked += CardInBattleClicked;
             return;
         }
         Debug.LogError("Attempted to add non-merchant card as battle start!");
@@ -146,7 +145,6 @@ public class Battle : MonoBehaviour
         Fleet fleet = pirateFleets[fleetId];
 
         fleet.pirates.Add(pirate);
-        //pirate.OnCardClicked += CardInBattleClicked;
 
         if (pirate.IsFace)
         {
@@ -272,10 +270,6 @@ public class Battle : MonoBehaviour
         List<CardLoot> cards = new();
         cards.AddRange(ClearMerchant());
         cards.AddRange(ClearPirates());
-        foreach (CardLoot card in cards)
-        {
-            //card.OnCardClicked -= CardInBattleClicked;
-        }
         return cards;
     }
 
