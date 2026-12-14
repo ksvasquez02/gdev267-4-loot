@@ -299,7 +299,6 @@ public class Battle : MonoBehaviour
     private void OnMouseUpAsButton()
     {
         OnBattleClicked?.Invoke(this);
-        Debug.Log("Clicked");
     }
     public void OnMouseEnter()
     {

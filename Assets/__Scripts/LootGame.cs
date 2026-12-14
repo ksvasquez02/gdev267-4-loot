@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.XR;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(DeckManager))]
 [RequireComponent(typeof(HighlightManager))]
+[RequireComponent(typeof(UIManager))]
 public class LootGame : MonoBehaviour
 {
     public enum TurnPhase { start = 0, main, end, standby }
@@ -26,8 +26,6 @@ public class LootGame : MonoBehaviour
     private Transform playAnchor;
     [SerializeField]
     private BattleLayout sea;
-    [SerializeField]
-    private TMP_Text turnDisplay;
 
     [Header("Dynamic")]
     [SerializeField]
@@ -39,6 +37,7 @@ public class LootGame : MonoBehaviour
 
     private DeckManager _deck;
     private HighlightManager _highlight;
+    private UIManager _ui;
 
     public List<Player> Players { get { return players; } }
     public int ActiveId { get { return activeId; } }
@@ -55,6 +54,7 @@ public class LootGame : MonoBehaviour
         Instance = this;
         _deck = GetComponent<DeckManager>();
         _highlight = GetComponent<HighlightManager>();
+        _ui = GetComponent<UIManager>();
     }
 
     void Start()
@@ -96,10 +96,7 @@ public class LootGame : MonoBehaviour
         ActivePlayer.DisplayHUD(true);
         _highlight.UpdateCardOverlays();
 
-        if (turnDisplay != null)
-        {
-            turnDisplay.SetText($"Player {activeId} \"{ALIASES[activeId]}\"");
-        }
+        _ui.UpdateGameHUD();
 
         // Pause for the intro
         Invoke(nameof(RunTurnIntro), 0.5f);
@@ -140,27 +137,37 @@ public class LootGame : MonoBehaviour
     private void CompleteTurn()
     {
         turnPhase = TurnPhase.end;
-
         _highlight.UpdateCardOverlays();
-
-        // Pause for the outro
         Invoke(nameof(RunTurnEnd), 0.5f);
     }
 
     private void RunTurnEnd()
     {
         if (turnPhase != TurnPhase.end) return;
+        _ui.ToggleNextTurnButton(true);
+    }
+
+    // Unity Event
+    public void EnterStandby()
+    {
+        if (turnPhase != TurnPhase.end) return;
+        turnPhase = TurnPhase.standby;
+        _ui.DisplayStandbyScreen();
+    }
+
+    // Unity Event
+    public void ExitStandby()
+    {
+        _ui.HideStandbyScreen();
         AdvanceTurn();
     }
 
-    private void AdvanceTurn()
+    public void AdvanceTurn()
     {
-        if (turnPhase != TurnPhase.end) return; // TEST
+        if (turnPhase != TurnPhase.standby) return; // TEST
 
         // Advance player turn
-        activeId++;
-        if (activeId >= players.Count)
-            activeId -= players.Count;
+        activeId = GetNextId();
 
         // Reset target
         target = null;
@@ -252,8 +259,6 @@ public class LootGame : MonoBehaviour
 
     public void OnTargetBattle(Battle battle)
     {
-        Debug.Log("Targeted");
-
         // Set battle as target
         target = battle;
         ActivePlayer.lastTarget = target;
@@ -293,6 +298,14 @@ public class LootGame : MonoBehaviour
     #endregion
 
     #region Helpers
+    public int GetNextId()
+    {
+        int id = activeId;
+        id++;
+        if (id >= players.Count) id -= players.Count;
+        return id;
+    }
+
     public int GetRelativePlayerId(int id)
     {
         int curr = ActiveId;
@@ -317,7 +330,7 @@ public class LootGame : MonoBehaviour
 
     public static string ALIAS(int id)
     {
-        return $"Player {id} \"{ALIASES[id]}\"";
+        return $"P{id+1} \"{ALIASES[id]}\"";
     }
     #endregion
 }
