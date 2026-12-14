@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class BattleLayout : MonoBehaviour
@@ -9,6 +10,9 @@ public class BattleLayout : MonoBehaviour
     public List<Vector2> points = new();
 
     public List<Battle> battles = new();
+
+    public Vector2 expansionOffset;
+    private int expansions = 0;
 
     public int latestPoint = 0;
     public Dictionary<int, int> battlesAtPoints = new();
@@ -28,6 +32,10 @@ public class BattleLayout : MonoBehaviour
         Battle battle = go.GetComponent<Battle>();
 
         int id = GetNewId();
+
+        if (!battlesAtPoints.ContainsKey(id))
+            battlesAtPoints[id] = 0;
+
         battlesAtPoints[id]++;
         latestPoint = id;
         battle.posId = id;
@@ -46,7 +54,7 @@ public class BattleLayout : MonoBehaviour
     private int GetNewId()
     {
         // Prioritize next-in-line
-        int next = latestPoint % points.Count;
+        int next = latestPoint;
 
         // Get the point with the fewest battles
         int lowestId = next;
@@ -59,7 +67,42 @@ public class BattleLayout : MonoBehaviour
                 lowestValue = kvp.Value;
             }
         }
+
+        if (lowestValue > 0)
+        {
+            lowestId = points.Count;
+            ExpandPoints();
+        }
+
         return Mathf.Max(lowestId, 0);
+    }
+
+    private void ExpandPoints()
+    {
+        expansions++;
+
+        List<Vector2> expansion = new();
+        expansion.AddRange(ExpandPointsDimension(1, 0));
+        expansion.AddRange(ExpandPointsDimension(0, 1));
+        expansion.AddRange(ExpandPointsDimension(1, 1));
+
+        points.AddRange(expansion);
+
+        Debug.Log($"Expanding play area to {points.Count} points (#{expansions})!");
+        LootGame.Instance.OnExpandArea(expansions, expansionOffset);
+    }
+
+    private List<Vector2> ExpandPointsDimension(int x, int y)
+    {
+        List<Vector2> newPoints = new(points);
+        for (int i = 0; i < newPoints.Count; i++)
+        {
+            Vector2 p = newPoints[i];
+            p.x += expansionOffset.x * x * expansions;
+            p.y += expansionOffset.y * y * expansions;
+            newPoints[i] = p;
+        }
+        return newPoints;
     }
 
     public void CleanBattles()
@@ -94,5 +137,28 @@ public class BattleLayout : MonoBehaviour
         ClearTarget();
         battle.Arrower.Display(true);
         LootGame.Instance.OnTargetBattle(battle);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        float sphere = 2.925f;
+        Vector2 expandX = new(expansionOffset.x, 0);
+        Vector2 expandY = new(0, expansionOffset.y);
+
+        Gizmos.color = Color.darkOliveGreen;
+        foreach (Vector2 point in points)
+        {
+            Gizmos.DrawWireSphere(point + expandX, sphere);
+        }
+        foreach (Vector2 point in points)
+        {
+            Gizmos.DrawWireSphere(point + expandY, sphere);
+        }
+
+        Gizmos.color = Color.darkGreen;
+        foreach (Vector2 point in points)
+        {
+            Gizmos.DrawWireSphere(point, sphere);
+        }
     }
 }

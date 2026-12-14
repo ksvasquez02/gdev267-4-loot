@@ -34,6 +34,10 @@ public class ZoneHand : Zone
             pos.x += adjusted;
             card.transform.position = pos;
 
+            Vector3 local = card.transform.localPosition;
+            local.z = -i * 0.1f;
+            card.SetLocalPos(local);
+
             card.SetSpriteSortingOrder(-200 + i * 3);
         }
 

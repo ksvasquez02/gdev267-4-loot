@@ -831,7 +831,7 @@ GameObject:
   m_Component:
   - component: {fileID: 426828725}
   m_Layer: 5
-  m_Name: Guides
+  m_Name: _Guides
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -983,12 +983,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   battlePrefab: {fileID: 8946121108629056182, guid: 5fd4dc95110cce24ea8245bea91b81ac, type: 3}
   points:
-  - {x: 0, y: 5}
   - {x: -9, y: 5}
-  - {x: -5, y: 1}
-  - {x: 5, y: 1}
-  - {x: 9, y: 5}
+  - {x: -2, y: 5}
   battles: []
+  expansionOffset: {x: 21, y: -12}
   latestPoint: 0
 --- !u!1 &565695025
 GameObject:
@@ -1016,7 +1014,7 @@ Transform:
   m_GameObject: {fileID: 565695025}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -1, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1034,7 +1032,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c10a4c49168891546b1d89188518964a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  id: 2
+  id: 1
   hud: {fileID: 0}
   hand: {fileID: 0}
   loot: {fileID: 0}
@@ -1066,7 +1064,7 @@ Transform:
   m_GameObject: {fileID: 741072931}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -3, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1084,7 +1082,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c10a4c49168891546b1d89188518964a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  id: 1
+  id: 0
   hud: {fileID: 0}
   hand: {fileID: 0}
   loot: {fileID: 0}
@@ -1192,6 +1190,8 @@ Transform:
   - {fileID: 1787995854}
   - {fileID: 741072932}
   - {fileID: 565695026}
+  - {fileID: 1207895016}
+  - {fileID: 1461952186}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &921039081
@@ -1206,7 +1206,7 @@ GameObject:
   m_Layer: 5
   m_Name: Areas
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -1591,6 +1591,56 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1207895015
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1207895016}
+  - component: {fileID: 1207895017}
+  m_Layer: 0
+  m_Name: Player3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1207895016
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207895015}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 827460513}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1207895017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207895015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c10a4c49168891546b1d89188518964a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  id: 2
+  hud: {fileID: 0}
+  hand: {fileID: 0}
+  loot: {fileID: 0}
+  lastTarget: {fileID: 0}
+  hasAction: 0
 --- !u!1 &1210905289
 GameObject:
   m_ObjectHideFlags: 0
@@ -1874,6 +1924,56 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1445047992}
   m_CullTransparentMesh: 1
+--- !u!1 &1461952184
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1461952186}
+  - component: {fileID: 1461952185}
+  m_Layer: 0
+  m_Name: Player4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1461952185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461952184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c10a4c49168891546b1d89188518964a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  id: 3
+  hud: {fileID: 0}
+  hand: {fileID: 0}
+  loot: {fileID: 0}
+  lastTarget: {fileID: 0}
+  hasAction: 0
+--- !u!4 &1461952186
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461952184}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 827460513}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1651112057
 GameObject:
   m_ObjectHideFlags: 0
@@ -2310,10 +2410,14 @@ MonoBehaviour:
   players:
   - {fileID: 741072933}
   - {fileID: 565695027}
-  startingHand: 6
+  - {fileID: 1207895017}
+  - {fileID: 1461952185}
+  startingHand: 12
   prefabPlayerHUD: {fileID: 6909324229190904235, guid: 59ede5fca1877b348bc875e01b6626cb, type: 3}
   playAnchor: {fileID: 342689784}
   sea: {fileID: 531173675}
+  bgAnchor: {fileID: 1044437645}
+  prefabBgTile: {fileID: 4557127355328955344, guid: 1156f147c8bddde42b92a6b91f517e45, type: 3}
   activeId: 0
   turnPhase: 0
   target: {fileID: 0}
@@ -2333,7 +2437,7 @@ MonoBehaviour:
   colorEnemy:
   - {r: 0.8, g: 0.21595092, b: 0, a: 1}
   - {r: 0.8, g: 0, b: 0.106666565, a: 1}
-  - {r: 0.8, g: 0, b: 0.42666665, a: 1}
+  - {r: 0.8, g: 0, b: 0.8, a: 1}
   colorGame: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &1787995860
 MonoBehaviour:

@@ -58,5 +58,9 @@ public class CardOutliner : MonoBehaviour
     {
         isOverlay = toggle;
         overlay.SetActive(toggle);
+
+        //Vector3 pos = gameObject.transform.localPosition;
+        //pos.z = toggle ? 1 : 0;
+        //gameObject.transform.localPosition = pos;
     }
 }

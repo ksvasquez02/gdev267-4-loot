@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,6 +27,10 @@ public class LootGame : MonoBehaviour
     private Transform playAnchor;
     [SerializeField]
     private BattleLayout sea;
+    [SerializeField]
+    private Transform bgAnchor;
+    [SerializeField]
+    private GameObject prefabBgTile;
 
     [Header("Dynamic")]
     [SerializeField]
@@ -138,7 +143,7 @@ public class LootGame : MonoBehaviour
     {
         turnPhase = TurnPhase.end;
         _highlight.UpdateCardOverlays();
-        Invoke(nameof(RunTurnEnd), 0.5f);
+        Invoke(nameof(RunTurnEnd), 0.1f);
     }
 
     private void RunTurnEnd()
@@ -249,9 +254,9 @@ public class LootGame : MonoBehaviour
             }
 
             hand.Remove(card);
-            _highlight.HideOutline(card);
-
             target.Add(card);
+
+            _highlight.HighlightBattleOwn(target, true, 2);
 
             CompleteTurn();
         }
@@ -293,6 +298,47 @@ public class LootGame : MonoBehaviour
     {
         if (isOn && turnPhase != TurnPhase.main) return;
         _highlight.HighlightBattle(battle, isOn);
+    }
+
+    public void OnExpandArea(int expansions, Vector2 offset)
+    {
+        // Adjust camera pos
+        Vector3 camPos = Camera.main.transform.position;
+        camPos.x += 0.5f * expansions * offset.x;
+        camPos.y += 0.5f * expansions * offset.y;
+        Camera.main.transform.position = camPos;
+
+        // Expand camera size
+        float baseCamSize = Camera.main.orthographicSize;
+
+        float widthRatio = (float)Screen.width / (float)Screen.height;
+        float baseCamWidth = baseCamSize * widthRatio;
+        float expandMultiX = 1 + Mathf.Abs(offset.x) / (baseCamWidth * 2);
+        float expandMultiY = 1 + Mathf.Abs(offset.y) / (baseCamSize * 2);
+
+        float camSize = baseCamSize * Mathf.Max(expandMultiX, expandMultiY);
+        Camera.main.orthographicSize = camSize;
+
+        // Adjust background
+        int prev = (int)Mathf.Pow(2, expansions - 1);
+        int size = (int)Mathf.Pow(2, expansions);
+        float bgSize = prefabBgTile.transform.localScale.x;
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                if (x < prev && y < prev) continue;
+                float offX = x * bgSize;
+                float offY = -y * bgSize;
+                CreateTile(offX, offY);
+            }
+        }
+    }
+
+    private void CreateTile(float x, float y)
+    {
+        GameObject bg3 = Instantiate(prefabBgTile, bgAnchor);
+        bg3.transform.localPosition = new Vector3(x, y, 0);
     }
 
     #endregion
