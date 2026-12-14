@@ -225,7 +225,7 @@ public class Battle : MonoBehaviour
         // If no players contested the ship, WIN
         if (playerPowers.Keys.Count <= 0 && merchantShip.ownerId == turn)
         {
-            Debug.Log($"{LootGame.PLAYER(turn)} won: No contest!");
+            Debug.Log($"{LootGame.ALIAS(turn)} won: No contest!");
             return true;
         }
 
@@ -238,13 +238,13 @@ public class Battle : MonoBehaviour
             // If the current player has played the most recent captain, WIN
             if (lastCaptain == turn)
             {
-                Debug.Log($"{LootGame.PLAYER(turn)} won: Played the last captain!");
+                Debug.Log($"{LootGame.ALIAS(turn)} won: Played the last captain!");
                 return true;
             }
             // Otherwise, automatic LOSE
             else
             {
-                Debug.Log($"{LootGame.PLAYER(turn)} lost: Captain is in play ({LootGame.PLAYER(lastCaptain)}).");
+                Debug.Log($"{LootGame.ALIAS(turn)} lost: Captain is in play ({LootGame.ALIAS(lastCaptain)}).");
                 return false;
             }
         }
@@ -256,12 +256,12 @@ public class Battle : MonoBehaviour
             // If any do, current player LOSES
             if (kvp.Value >= turnPower && kvp.Key != turn)
             {
-                Debug.Log($"{LootGame.PLAYER(turn)} lost: {turnPower} vs {kvp.Value} ({LootGame.PLAYER(kvp.Key)}).");
+                Debug.Log($"{LootGame.ALIAS(turn)} lost: {turnPower} vs {kvp.Value} ({LootGame.ALIAS(kvp.Key)}).");
                 return false;
             }
         }
         // Otherwise, current player WINS
-        Debug.Log($"{LootGame.PLAYER(turn)} won: {turnPower}!");
+        Debug.Log($"{LootGame.ALIAS(turn)} won: {turnPower}!");
         return true;
     }
 

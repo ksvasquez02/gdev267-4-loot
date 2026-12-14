@@ -14,6 +14,10 @@ public class Player : MonoBehaviour
 
     public bool hasAction = false;
 
+    public ZoneHand Hand { get { return hand; } }
+    public ZonePile Loot { get { return loot; } }
+    public Battle LastTarget { get { return lastTarget; } }
+
     public void Init(GameObject hud, int id)
     {
         this.hud = hud;
@@ -28,7 +32,6 @@ public class Player : MonoBehaviour
         card.ownerId = id;
         hand.Add(card);
     }
-
     public void AddToHand(List<CardLoot> cards)
     {
         foreach(CardLoot card in cards) 
@@ -41,6 +44,31 @@ public class Player : MonoBehaviour
     {
         card.ownerId = id;
         loot.Add(card);
+    }
+    public void AddToLoot(List<CardLoot> cards)
+    {
+        foreach (CardLoot card in cards)
+        {
+            AddToLoot(card);
+        }
+    }
+
+    public void SaveTarget(Battle target)
+    {
+        if (target == null) return;
+        lastTarget = target;
+    }
+    public void ClearTarget()
+    {
+        lastTarget = null;
+    }
+    public void ClearTarget(Battle target)
+    {
+        if (target == null) return;
+        if (target == lastTarget)
+        {
+            ClearTarget();
+        }
     }
 
     public void DisplayHUD(bool enable)

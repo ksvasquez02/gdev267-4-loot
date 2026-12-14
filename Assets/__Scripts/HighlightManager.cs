@@ -6,25 +6,55 @@ public class HighlightManager : MonoBehaviour
     [SerializeField]
     private Color colorFriendly;
     [SerializeField]
-    private Color colorEnemy1;
+    private Color[] colorEnemy;
     [SerializeField]
-    private Color colorEnemy2;
-    [SerializeField]
-    private Color colorEnemy3;
+    private Color colorGame;
 
     private LootGame Game { get { return LootGame.Instance; } }
-    private int CurrentTurn { get { return Game.CurrentTurn; } }
+    private int ActiveId { get { return Game.ActiveId; } }
+
 
     public void ColorOutline(CardLoot card)
     {
-        if (card.ownerId == CurrentTurn)
+        if (card.ownerId == ActiveId)
+        {
+            card.Outliner.SetOutlineColor(colorFriendly);
+        }
+        else if (card.ownerId <= -1)
         {
             card.Outliner.SetOutlineColor(colorFriendly);
         }
         else
         {
-            card.Outliner.SetOutlineColor(colorEnemy1);
+            int relId = Game.GetRelativePlayerId(card.ownerId);
+            int normRel = relId % colorEnemy.Length;
+            card.Outliner.SetOutlineColor(colorEnemy[normRel]);
         }
+    }
+
+    public void ShowOutline(CardLoot card, bool isOn, int priority = -1)
+    {
+        ColorOutline(card);
+        if (priority > -1)
+        {
+            card.Outliner.DisplayOutline(priority, isOn);
+            return;
+        }
+        card.Outliner.DisplayOutline(isOn);
+    }
+    public void ShowOutline(CardLoot card, int priority = -1)
+    {
+        ShowOutline(card, true, priority);
+    }
+    public void HideOutline(CardLoot card, int priority = -1)
+    {
+        ShowOutline(card, false, priority);
+    }
+
+    public void HighlightCard(CardLoot card, bool isOn)
+    {
+        if (isOn) HighlightCard(card);
+        else HighlightCardOff(card);
     }
 
     public void HighlightCard(CardLoot card)
@@ -34,19 +64,16 @@ public class HighlightManager : MonoBehaviour
         switch (card.state)
         {
             case CardLoot.eState.drawpile:
-                if (topDraw != null)
-                    topDraw.Outliner.DisplayOutline(true);
+                if (topDraw != null) ShowOutline(topDraw);
                 break;
 
             case CardLoot.eState.hand:
-                if (card.ownerId == CurrentTurn && !card.Outliner.IsOverlay)
-                    card.Outliner.DisplayOutline(true);
+                if (card.ownerId == ActiveId && !card.Outliner.IsOverlay)
+                    ShowOutline(card);
                 break;
 
             case CardLoot.eState.play:
-                if (!card.IsMerchant)
-                    ColorOutline(card);
-                    card.Outliner.DisplayOutline(0, true);
+                if (!card.IsMerchant) ShowOutline(topDraw, 0);
                 break;
 
             case CardLoot.eState.discard:
@@ -63,17 +90,15 @@ public class HighlightManager : MonoBehaviour
         switch (card.state)
         {
             case CardLoot.eState.drawpile:
-                if (topDraw != null)
-                    topDraw.Outliner.DisplayOutline(false);
+                if (topDraw != null) HideOutline(topDraw);
                 break;
 
             case CardLoot.eState.hand:
-                card.Outliner.DisplayOutline(false);
+                HideOutline(card);
                 break;
 
             case CardLoot.eState.play:
-                if (!card.IsMerchant)
-                    card.Outliner.DisplayOutline(0, false);
+                if (!card.IsMerchant) HideOutline(card, 0);
                 break;
 
             case CardLoot.eState.discard:
@@ -83,29 +108,28 @@ public class HighlightManager : MonoBehaviour
         }
     }
 
-    public void HighlightBattle(bool isOn, Battle battle)
+    public void HighlightBattle(Battle battle, bool isOn)
     {
         CardLoot merchant = battle.merchantShip;
-        ColorOutline(merchant);
-        merchant.Outliner.DisplayOutline(1, isOn);
+        ShowOutline(merchant, isOn, 1);
 
         foreach (Battle.Fleet fleet in battle.pirateFleets)
         {
             foreach (CardLoot card in fleet.pirates.Contents)
             {
-                if (card.ownerId == CurrentTurn)
+                if (card.ownerId == ActiveId)
                 {
-                    card.Outliner.DisplayOutline(1, isOn);
+                    ShowOutline(card, isOn, 1);
                 }
             }
         }
     }
 
-    public void OverlayCardsHand()
+    public void UpdateCardOverlays()
     {
-        foreach (CardLoot card in Game.CurrentPlayer.hand.Contents)
+        foreach (CardLoot card in Game.ActivePlayer.hand.Contents)
         {
-            bool playable = Game.CardIsPlayable(card, Game.Target);
+            bool playable = LootGame.IS_PLAYABLE(card, Game.Target);
             card.Outliner.DisplayOverlay(!playable);
         }
     }
