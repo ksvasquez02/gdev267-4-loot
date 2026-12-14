@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using Unity.Multiplayer.PlayMode;
 using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 [RequireComponent(typeof(Deck))]
 public class DeckManager : MonoBehaviour
