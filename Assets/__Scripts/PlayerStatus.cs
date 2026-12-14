@@ -23,4 +23,14 @@ public class PlayerStatus : MonoBehaviour
             image.color = color;
         }
     }
+
+    public void OnHoverEnter()
+    {
+        LootGame.Instance.Highlight.HighlightAllForPlayer(playerId, true);
+    }
+
+    public void OnHoverExit()
+    {
+        LootGame.Instance.Highlight.HighlightAllForPlayer(playerId, false);
+    }
 }

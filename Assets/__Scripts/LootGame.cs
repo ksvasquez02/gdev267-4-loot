@@ -19,7 +19,7 @@ public class LootGame : MonoBehaviour
     #region Fields
     [Header("Inscribed")]
     [SerializeField]
-    private List<Player> players;
+    private GameObject prefabPlayer;
     [SerializeField]
     private int startingHand = 5;
     [SerializeField]
@@ -32,6 +32,8 @@ public class LootGame : MonoBehaviour
     private BackgroundExpander expandBG;
 
     [Header("Dynamic")]
+    [SerializeField]
+    private List<Player> players;
     [SerializeField]
     private int activeId = 0;
     [SerializeField]
@@ -51,6 +53,7 @@ public class LootGame : MonoBehaviour
     public Battle Target { get { return target; } }
     public Zone DrawPile { get { return _deck.DrawPile; } }
     public Zone DiscardPile { get { return _deck.discardPile; } }
+    public BattleLayout Sea { get { return sea; } }
     public HighlightManager Highlight { get { return _highlight; } }
     #endregion
 
@@ -69,7 +72,19 @@ public class LootGame : MonoBehaviour
 
         _deck.Init();
 
-        for(int i = 0; i < players.Count; i++)
+        if (LevelManager.Instance != null)
+        {
+            Init(LevelManager.Instance.playerCount);
+        }
+        else
+        {
+            Init(4);
+        }
+    }
+
+    public void Init(int playerCount)
+    {
+        for (int i = 0; i < playerCount; i++)
         {
             InitPlayer(i);
         }
@@ -82,7 +97,11 @@ public class LootGame : MonoBehaviour
 
     private void InitPlayer(int id)
     {
-        Player player = players[id];
+        GameObject playerGO = Instantiate(prefabPlayer, transform);
+        Player player = playerGO.GetComponent<Player>();
+        players.Add(player);
+
+        playerGO.name = ALIAS(id);
 
         GameObject hud = Instantiate(prefabPlayerHUD, playAnchor);
         hud.name = $"{prefabPlayerHUD.name}_{id}";

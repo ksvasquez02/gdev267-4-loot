@@ -172,6 +172,14 @@ public class HighlightManager : MonoBehaviour
         }
     }
 
+    public void HighlightAllForPlayer(int id, bool isOn, int priority = 0)
+    {
+        foreach(Battle battle in Game.Sea.Battles)
+        {
+            HighlightBattleForPlayer(battle, id, isOn, priority);
+        }
+    }
+
     public void UpdateCardOverlays()
     {
         foreach (CardLoot card in Game.ActivePlayer.hand.Contents)
