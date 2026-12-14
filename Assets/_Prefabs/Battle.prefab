@@ -27,7 +27,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 14895303598335470}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -51,7 +51,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6e19bf5adc21fe468dcb5307aeced35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZonePile
-  game: {fileID: 0}
   cardsFaceUp: 1
   layer: Row2
   cardState: 2
@@ -161,7 +160,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 776340191914441488}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -185,7 +184,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6e19bf5adc21fe468dcb5307aeced35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZonePile
-  game: {fileID: 0}
   cardsFaceUp: 1
   layer: Row2
   cardState: 2
@@ -369,7 +367,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
 --- !u!1 &2107646777397554087
 GameObject:
   m_ObjectHideFlags: 0
@@ -608,7 +606,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
 --- !u!1 &2181634990755876003
 GameObject:
   m_ObjectHideFlags: 0
@@ -635,7 +633,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2181634990755876003}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -659,7 +657,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 881cd479b38771b44a97473869de33f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zone
-  game: {fileID: 0}
   cardsFaceUp: 1
   layer: Row1
   cardState: 2
@@ -888,7 +885,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2286908916196181083}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -912,7 +909,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6e19bf5adc21fe468dcb5307aeced35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZonePile
-  game: {fileID: 0}
   cardsFaceUp: 1
   layer: Row2
   cardState: 2
@@ -1096,7 +1092,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
 --- !u!1 &5182883226738445426
 GameObject:
   m_ObjectHideFlags: 0
@@ -1398,7 +1394,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6298920358867179763}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1422,7 +1418,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6e19bf5adc21fe468dcb5307aeced35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZonePile
-  game: {fileID: 0}
   cardsFaceUp: 1
   layer: Row2
   cardState: 2
@@ -1606,7 +1601,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
 --- !u!1 &8946121108629056182
 GameObject:
   m_ObjectHideFlags: 0
@@ -1658,15 +1653,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42a187d89c3c9054fb0fa36ceeb02ab2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  merchantShip: {fileID: 0}
-  pirateFleets: []
   merchantZone: {fileID: 5154643284876398727}
   pirateZones:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 2503738160079725243}
+  - {fileID: 6634565070299211830}
+  - {fileID: 9201088757427163684}
+  - {fileID: 1392493118702633456}
   arrower: {fileID: 0}
+  merchantShip: {fileID: 0}
+  pirateFleets: []
+  posId: 0
 --- !u!114 &7852739652104812954
 MonoBehaviour:
   m_ObjectHideFlags: 0

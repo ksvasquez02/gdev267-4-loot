@@ -10,21 +10,27 @@ public class BattleLayout : MonoBehaviour
 
     public List<Battle> battles = new();
 
+    public int latestPoint = 0;
+    public Dictionary<int, int> battlesAtPoints = new();
+
+    private void Start()
+    {
+        latestPoint = 0;
+        for (int i = 0; i < points.Count; i++)
+        {
+            battlesAtPoints[i] = 0;
+        }
+    }
+
     public Battle CreateBattle()
     {
         GameObject go = Instantiate(battlePrefab, transform);
         Battle battle = go.GetComponent<Battle>();
 
         int id = GetNewId();
-        if (id == -1)
-        {
-            id = battles.Count;
-            battles.Add(battle);
-        }
-        else
-        {
-            battles[id] = battle; // Prefer the furthest battle
-        }
+        battlesAtPoints[id]++;
+        latestPoint = id;
+        battle.posId = id;
 
         Vector3 pos = go.transform.localPosition;
         Vector2 point = points[id];
@@ -33,49 +39,42 @@ public class BattleLayout : MonoBehaviour
 
         battle.OnBattleClicked += TargetBattle;
 
+        battles.Add(battle);
         return battle;
     }
 
     private int GetNewId()
     {
-        int id = -1;
-        for (int i = 0; i < battles.Count; i++)
-        {
-            if (battles[i] == null)
+        // Prioritize next-in-line
+        int next = latestPoint % points.Count;
+
+        // Get the point with the fewest battles
+        int lowestId = next;
+        int lowestValue = battlesAtPoints[next];
+        foreach (var kvp in battlesAtPoints)
+        { 
+            if (kvp.Value < lowestValue)
             {
-                id = i;
-                break;
+                lowestId = kvp.Key;
+                lowestValue = kvp.Value;
             }
         }
-        return id;
+        return Mathf.Max(lowestId, 0);
     }
 
-    public bool[] ResolveBattles(int playerId)
-    {
-        bool[] results = new bool[battles.Count];
-        for (int i = 0; i < battles.Count; i++)
-        {
-            if (battles[i] == null)
-            {
-                results[i] = false;
-                continue;
-            }
-            bool res = battles[i].ResolveBattle(playerId);
-            results[i] = res;
-        }
-        return results;
-    }
-    
     public void CleanBattles()
     {
         for (int i = 0; i < battles.Count; i++)
         {
             Battle b = battles[i];
-            if (b.merchantShip == null)
-            {
-                Destroy(b.gameObject);
-                battles.RemoveAt(i);
-            }
+            if (b.merchantShip != null) continue;
+
+            battlesAtPoints[b.posId]--;
+            b.OnBattleClicked -= TargetBattle;
+
+            battles.RemoveAt(i);
+            Destroy(b.gameObject);
+            i--;
         }
     }
 
@@ -85,7 +84,7 @@ public class BattleLayout : MonoBehaviour
         {
             if (b.Arrower != null)
                 b.Arrower.Display(false);
-            b.merchantShip.Outliner.DisplayOutline(2, false);
+            LootGame.Instance.OnClearBattle(b);
         }
     }
 
@@ -94,7 +93,6 @@ public class BattleLayout : MonoBehaviour
         if (battle == null) return;
         ClearTarget();
         battle.Arrower.Display(true);
-
         LootGame.Instance.OnTargetBattle(battle);
     }
 }

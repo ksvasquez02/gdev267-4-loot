@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.XR;
 
 [RequireComponent(typeof(DeckManager))]
 [RequireComponent(typeof(HighlightManager))]
@@ -106,11 +107,15 @@ public class LootGame : MonoBehaviour
 
     private void RunTurnIntro()
     {
+        if (turnPhase != TurnPhase.start) return;
+
         // Resolve all battles
         ResolveBattles();
 
         // Proceed to main phase
         turnPhase = TurnPhase.main;
+
+        _highlight.UpdateCardOverlays();
     }
 
     private void ResolveBattles()
@@ -132,8 +137,26 @@ public class LootGame : MonoBehaviour
         }
     }
 
-    public void AdvanceTurn()
+    private void CompleteTurn()
     {
+        turnPhase = TurnPhase.end;
+
+        _highlight.UpdateCardOverlays();
+
+        // Pause for the outro
+        Invoke(nameof(RunTurnEnd), 0.5f);
+    }
+
+    private void RunTurnEnd()
+    {
+        if (turnPhase != TurnPhase.end) return;
+        AdvanceTurn();
+    }
+
+    private void AdvanceTurn()
+    {
+        if (turnPhase != TurnPhase.end) return; // TEST
+
         // Advance player turn
         activeId++;
         if (activeId >= players.Count)
@@ -158,21 +181,18 @@ public class LootGame : MonoBehaviour
         {
             // Draw a card
             case CardLoot.eState.drawpile:
-                CardLoot drawn = _deck.Draw();
-                ActivePlayer.AddToHand(drawn);
-                _highlight.HideOutline(card);
-                _highlight.UpdateCardOverlays();
-                AdvanceTurn();
+                DrawCardFromPile(card, zone);
                 break;
 
             // Try to play a card from the hand
             case CardLoot.eState.hand:
-                if (card.ownerId != activeId) break;
-                if (zone != ActivePlayer.hand) break;
                 PlayCardFromHand(card, zone);
                 break;
 
+            // Handled by OnTargetBattle
             case CardLoot.eState.play:
+                break;
+
             case CardLoot.eState.discard:
             case CardLoot.eState.score:
             default:
@@ -180,8 +200,26 @@ public class LootGame : MonoBehaviour
         }
     }
 
+    private void DrawCardFromPile(CardLoot topDeck, Zone drawPile)
+    {
+        // (Safety) Can't draw from a non-draw pile
+        if (drawPile != _deck.drawPile) return;
+
+        CardLoot drawn = _deck.Draw();
+        ActivePlayer.AddToHand(drawn);
+
+        _highlight.HideOutline(topDeck);
+        _highlight.HideOutline(drawn);
+        _highlight.UpdateCardOverlays();
+
+        CompleteTurn();
+    }
+
     private void PlayCardFromHand(CardLoot card, Zone hand)
     {
+        // (Safety) Can't play another player's hand
+        if (card.ownerId != activeId || hand != ActivePlayer.Hand) return;
+
         // Play a merchant to sea
         if (card.IsMerchant)
         {
@@ -192,7 +230,7 @@ public class LootGame : MonoBehaviour
             battle.StartBattle(card);
             sea.TargetBattle(battle); // Target new battle
 
-            AdvanceTurn();
+            CompleteTurn();
         }
         // Play a pirate (or admiral) to battle
         else if (target != null)
@@ -204,33 +242,46 @@ public class LootGame : MonoBehaviour
             }
 
             hand.Remove(card);
-            card.Outliner.DisplayOutline(false);
+            _highlight.HideOutline(card);
 
             target.Add(card);
 
-            AdvanceTurn();
+            CompleteTurn();
         }
     }
+
     public void OnTargetBattle(Battle battle)
     {
+        Debug.Log("Targeted");
+
+        // Set battle as target
         target = battle;
         ActivePlayer.lastTarget = target;
 
+        // Highlight battle's merchant
         if (battle.merchantShip != null)
         {
-            _highlight.ColorOutline(battle.merchantShip);
-            battle.merchantShip.Outliner.DisplayOutline(2, true);
+            _highlight.HighlightBattleOwn(battle, true, 2);
         }
 
+        // Show playable cards in hand
         _highlight.UpdateCardOverlays();
+    }
+
+    public void OnClearBattle(Battle battle)
+    {
+        if (battle != null && battle.merchantShip != null)
+        {
+            _highlight.HighlightBattleOwn(battle, false, 3);
+        }
     }
     #endregion
 
     #region Events
-    public void OnCardHighlight(bool isOn, CardLoot card)
+    public void OnCardHighlight(bool isOn, CardLoot card, Zone zone)
     {
         if (isOn && turnPhase != TurnPhase.main) return;
-        _highlight.HighlightCard(card, isOn);
+        _highlight.HighlightCard(card, zone, isOn);
     }
 
     public void OnBattleHover(bool isOn, Battle battle)

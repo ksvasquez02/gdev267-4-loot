@@ -51,13 +51,13 @@ public class HighlightManager : MonoBehaviour
         ShowOutline(card, false, priority);
     }
 
-    public void HighlightCard(CardLoot card, bool isOn)
+    public void HighlightCard(CardLoot card, Zone zone, bool isOn)
     {
-        if (isOn) HighlightCard(card);
-        else HighlightCardOff(card);
+        if (isOn) HighlightCard(card, zone);
+        else HighlightCardOff(card, zone);
     }
 
-    public void HighlightCard(CardLoot card)
+    public void HighlightCard(CardLoot card, Zone zone)
     {
         CardLoot topDraw = Game.DrawPile.Contents[0];
 
@@ -73,7 +73,12 @@ public class HighlightManager : MonoBehaviour
                 break;
 
             case CardLoot.eState.play:
-                if (!card.IsMerchant) ShowOutline(topDraw, 0);
+                if (Game.Target == null) break;
+                if (!Game.Target.HasZone(zone)) break;
+                if (!card.IsMerchant)
+                    HighlightBattleForPlayer(Game.Target, card.ownerId, true);
+                else
+                    HighlightBattle(Game.Target, true);
                 break;
 
             case CardLoot.eState.discard:
@@ -83,7 +88,7 @@ public class HighlightManager : MonoBehaviour
         }
     }
 
-    public void HighlightCardOff(CardLoot card)
+    public void HighlightCardOff(CardLoot card, Zone zone)
     {
         CardLoot topDraw = Game.DrawPile.Contents[0];
 
@@ -98,7 +103,12 @@ public class HighlightManager : MonoBehaviour
                 break;
 
             case CardLoot.eState.play:
-                if (!card.IsMerchant) HideOutline(card, 0);
+                if (Game.Target == null) break;
+                if (!Game.Target.HasZone(zone)) break;
+                if (!card.IsMerchant)
+                    HighlightBattleForPlayer(Game.Target, card.ownerId, false);
+                else
+                    HighlightBattle(Game.Target, false);
                 break;
 
             case CardLoot.eState.discard:
@@ -108,18 +118,47 @@ public class HighlightManager : MonoBehaviour
         }
     }
 
-    public void HighlightBattle(Battle battle, bool isOn)
+    public void HighlightBattle(Battle battle, bool isOn, int priority = 1)
     {
         CardLoot merchant = battle.merchantShip;
-        ShowOutline(merchant, isOn, 1);
+        if (merchant != null)
+            ShowOutline(merchant, isOn, priority);
 
+        HighlightBattleFleets(battle, -1, isOn, priority);
+    }
+
+    public void HighlightBattleOwn(Battle battle, bool isOn, int priority = 1)
+    {
+        CardLoot merchant = battle.merchantShip;
+        if (merchant != null)
+            ShowOutline(merchant, isOn, priority);
+
+        HighlightBattleFleets(battle, ActiveId, isOn, priority);
+    }
+
+
+    public void HighlightBattleForPlayer(Battle battle, int id, bool isOn, int priority = 0)
+    {
+        CardLoot merchant = battle.merchantShip;
+        if (merchant != null && merchant.ownerId == id)
+            ShowOutline(merchant, isOn, priority);
+
+        HighlightBattleFleets(battle, id, isOn, priority);
+    }
+
+    private void HighlightBattleFleets(Battle battle, int id, bool isOn, int priority)
+    {
         foreach (Battle.Fleet fleet in battle.pirateFleets)
         {
             foreach (CardLoot card in fleet.pirates.Contents)
             {
-                if (card.ownerId == ActiveId)
+                if (card.ownerId == id || id == -1)
                 {
-                    ShowOutline(card, isOn, 1);
+                    ShowOutline(card, isOn, priority);
+                }
+                else if (isOn)
+                {
+                    HideOutline(card, priority);
                 }
             }
         }
@@ -129,8 +168,9 @@ public class HighlightManager : MonoBehaviour
     {
         foreach (CardLoot card in Game.ActivePlayer.hand.Contents)
         {
+            bool validPhase = Game.Phase == LootGame.TurnPhase.main;
             bool playable = LootGame.IS_PLAYABLE(card, Game.Target);
-            card.Outliner.DisplayOverlay(!playable);
+            card.Outliner.DisplayOverlay(!validPhase || !playable);
         }
     }
 }

@@ -9,7 +9,6 @@ public class Zone : MonoBehaviour
     public enum SortOrder { stack, queue, lowValue, highValue }
     public enum Labels { star, player }
 
-    public LootGame game;
     protected RectTransform rectTrans;
 
     [Header("Inscribed")]
@@ -46,8 +45,7 @@ public class Zone : MonoBehaviour
         card.FaceUp = cardsFaceUp;
         card.SetSpriteSortingLayer(layer);
         card.state = cardState;
-        //card.zone = this;
-        //card.OnCardClicked += OnCardClicked;
+        card.Outliner.DisplayOutline(false);
         AttachEventListeners(card);
 
         switch (order)
@@ -162,11 +160,11 @@ public class Zone : MonoBehaviour
     }
     public virtual void OnCardHoveredEnter(CardLoot card)
     {
-        LootGame.Instance.OnCardHighlight(true, card);
+        LootGame.Instance.OnCardHighlight(true, card, this);
     }
     public virtual void OnCardHoveredExit(CardLoot card)
     {
-        LootGame.Instance.OnCardHighlight(false, card);
+        LootGame.Instance.OnCardHighlight(false, card, this);
     }
 
     private void OnDrawGizmosSelected()

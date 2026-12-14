@@ -31,6 +31,8 @@ public class CardOutliner : MonoBehaviour
 
     public void DisplayOutline(bool toggle = true)
     {
+        if (!toggle) outlineCount = 0;
+
         isOutline = toggle;
         outline.SetActive(toggle);
     }
@@ -41,7 +43,9 @@ public class CardOutliner : MonoBehaviour
         {
             outlineCount = 0;
             if (toggle) outlineCount = priority;
-            DisplayOutline(toggle);
+
+            isOutline = toggle;
+            outline.SetActive(toggle);
         }
     }
 

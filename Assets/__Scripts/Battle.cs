@@ -18,16 +18,19 @@ public class Battle : MonoBehaviour
         public int shipPower;
     }
 
-    public CardLoot merchantShip;
-    public List<Fleet> pirateFleets = new();
-
+    [Header("Inscribed")]
     [SerializeField]
     private Zone merchantZone;
     [SerializeField]
     private Zone[] pirateZones = new Zone[4];
-
     [SerializeField]
     private Arrower arrower;
+
+    [Header("Dynamic")]
+    public CardLoot merchantShip;
+    public List<Fleet> pirateFleets = new();
+    public int posId = 0;
+
     private int lastCaptain = -1;
 
     public Arrower Arrower { get { return arrower; } }
@@ -37,17 +40,6 @@ public class Battle : MonoBehaviour
 
     private void Awake()
     {
-        for (int i = 1; i < transform.childCount && i <= 4; i++)
-        {
-            Transform child = transform.GetChild(i);
-            GameObject go = child.gameObject;
-            if (go.TryGetComponent(out Zone childZone))
-            {
-                if (childZone == null) continue;
-                pirateZones[i - 1] = childZone;
-            }
-        }
-
         if (arrower == null)
             TryGetComponent(out arrower);
     }
@@ -291,10 +283,23 @@ public class Battle : MonoBehaviour
         return cards;
     }
 
+    public bool HasZone(Zone zone)
+    {
+        if (merchantZone == zone) return true;
+
+        foreach(Zone z in pirateZones)
+        {
+            if (z == zone) return true;
+        }
+
+        return false;
+    }
+
 
     private void OnMouseUpAsButton()
     {
         OnBattleClicked?.Invoke(this);
+        Debug.Log("Clicked");
     }
     public void OnMouseEnter()
     {
