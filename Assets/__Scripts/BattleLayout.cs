@@ -4,26 +4,39 @@ using UnityEngine;
 
 public class BattleLayout : MonoBehaviour
 {
+    [Header("Inscribed")]
     [SerializeField]
     private GameObject battlePrefab;
+    public List<Vector2> startPoints = new();
 
-    public List<Vector2> points = new();
-
-    public List<Battle> battles = new();
-
+    [Header("Inscribed: Expansion")]
+    public List<Vector2> expandCol = new();
+    //public List<Vector2> expandRow = new();
     public Vector2 expansionOffset;
-    private int expansions = 0;
+    [SerializeField]
+    private Vector2 rowsCols = Vector2.zero;
 
+    [Header("Dynamic")]
+    [SerializeField]
+    private List<Vector2> points = new();
+    [SerializeField]
+    private List<Battle> battles = new();
     public int latestPoint = 0;
     public Dictionary<int, int> battlesAtPoints = new();
 
+    [SerializeField]
+    private int expansions = 0;
+
+    public List<Battle> Battles { get { return battles; } }
+
     private void Start()
     {
-        latestPoint = 0;
+        points = new List<Vector2>(startPoints);
         for (int i = 0; i < points.Count; i++)
         {
             battlesAtPoints[i] = 0;
         }
+        latestPoint = 0;
     }
 
     public Battle CreateBattle()
@@ -82,28 +95,57 @@ public class BattleLayout : MonoBehaviour
         expansions++;
 
         List<Vector2> expansion = new();
-        expansion.AddRange(ExpandPointsDimension(1, 0));
-        expansion.AddRange(ExpandPointsDimension(0, 1));
-        expansion.AddRange(ExpandPointsDimension(1, 1));
-
+        if (expansions % 2 == 1)
+        {
+            rowsCols.y++;
+            expansion.AddRange(ExpandPointCol());
+        }
+        else
+        {
+            rowsCols.x++;
+            expansion.AddRange(ExpandPointRow());
+        }
         points.AddRange(expansion);
+
+        // Register
+        for (int i = 0; i < points.Count; i++)
+        {
+            if (!battlesAtPoints.ContainsKey(i))
+                battlesAtPoints[i] = 0;
+        }
 
         Debug.Log($"Expanding play area to {points.Count} points (#{expansions})!");
         LootGame.Instance.OnExpandArea(expansions, expansionOffset);
     }
 
-    private List<Vector2> ExpandPointsDimension(int x, int y)
+    private List<Vector2> ExpandPointCol()
     {
-        List<Vector2> newPoints = new(points);
-        for (int i = 0; i < newPoints.Count; i++)
+        List<Vector2> newPoints = new();
+        for (int row = 0; row < rowsCols.x; row++)
         {
-            Vector2 p = newPoints[i];
-            p.x += expansionOffset.x * x * expansions;
-            p.y += expansionOffset.y * y * expansions;
-            newPoints[i] = p;
+            int pattern = row % expandCol.Count;
+            Vector2 p = expandCol[pattern];
+            p.x += expansionOffset.x * rowsCols.y;
+            p.y += expansionOffset.y * (1 + row);
+            newPoints.Add(p);
         }
         return newPoints;
     }
+
+    private List<Vector2> ExpandPointRow()
+    {
+        List<Vector2> newPoints = new();
+        for (int col = 0; col < rowsCols.y; col++)
+        {
+            int pattern = (int)(rowsCols.x - 1) % expandCol.Count;
+            Vector2 p = expandCol[pattern];
+            p.y += expansionOffset.y * rowsCols.x;
+            p.x += expansionOffset.x * (1 + col);
+            newPoints.Add(p);
+        }
+        return newPoints;
+    }
+
 
     public void CleanBattles()
     {
@@ -142,20 +184,21 @@ public class BattleLayout : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         float sphere = 2.925f;
-        Vector2 expandX = new(expansionOffset.x, 0);
-        Vector2 expandY = new(0, expansionOffset.y);
-
-        Gizmos.color = Color.darkOliveGreen;
-        foreach (Vector2 point in points)
-        {
-            Gizmos.DrawWireSphere(point + expandX, sphere);
-        }
-        foreach (Vector2 point in points)
-        {
-            Gizmos.DrawWireSphere(point + expandY, sphere);
-        }
+        //Vector2 expandX = new(expansionOffset.x, 0);
+        //Vector2 expandY = new(0, expansionOffset.y);
 
         Gizmos.color = Color.darkGreen;
+        foreach (Vector2 point in startPoints)
+        {
+            Gizmos.DrawWireSphere(point, sphere);
+        }
+        Gizmos.color = Color.darkOliveGreen;
+        foreach (Vector2 point in expandCol)
+        {
+            Gizmos.DrawWireSphere(point + expansionOffset, sphere);
+        }
+
+        Gizmos.color = Color.green;
         foreach (Vector2 point in points)
         {
             Gizmos.DrawWireSphere(point, sphere);

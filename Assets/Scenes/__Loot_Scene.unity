@@ -982,12 +982,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   battlePrefab: {fileID: 8946121108629056182, guid: 5fd4dc95110cce24ea8245bea91b81ac, type: 3}
-  points:
-  - {x: -9, y: 5}
-  - {x: -2, y: 5}
+  startPoints:
+  - {x: -2, y: 4}
+  - {x: -6, y: -2}
+  - {x: 1, y: -2}
+  - {x: -9, y: 4}
+  - {x: 5, y: 4}
+  - {x: 8, y: -2}
+  expandCol:
+  - {x: -16, y: 10}
+  - {x: -13, y: 10}
+  expansionOffset: {x: 7, y: -6}
+  rowsCols: {x: 2, y: 3}
+  points: []
   battles: []
-  expansionOffset: {x: 21, y: -12}
   latestPoint: 0
+  expansions: 0
 --- !u!1 &565695025
 GameObject:
   m_ObjectHideFlags: 0
@@ -1240,6 +1250,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1044437645}
+  - component: {fileID: 1044437646}
   m_Layer: 0
   m_Name: _BG
   m_TagString: Untagged
@@ -1263,6 +1274,20 @@ Transform:
   - {fileID: 250711813084075405}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1044437646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1044437644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d7ee337bae9f4a42b77774cfba3e2f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  prefabBgTile: {fileID: 4557127355328955344, guid: 1156f147c8bddde42b92a6b91f517e45, type: 3}
+  tiles: 1
 --- !u!1 &1115668781
 GameObject:
   m_ObjectHideFlags: 0
@@ -2412,12 +2437,11 @@ MonoBehaviour:
   - {fileID: 565695027}
   - {fileID: 1207895017}
   - {fileID: 1461952185}
-  startingHand: 12
+  startingHand: 6
   prefabPlayerHUD: {fileID: 6909324229190904235, guid: 59ede5fca1877b348bc875e01b6626cb, type: 3}
   playAnchor: {fileID: 342689784}
   sea: {fileID: 531173675}
-  bgAnchor: {fileID: 1044437645}
-  prefabBgTile: {fileID: 4557127355328955344, guid: 1156f147c8bddde42b92a6b91f517e45, type: 3}
+  expandBG: {fileID: 1044437646}
   activeId: 0
   turnPhase: 0
   target: {fileID: 0}
