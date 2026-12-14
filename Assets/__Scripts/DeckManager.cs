@@ -18,6 +18,8 @@ public class DeckManager : MonoBehaviour
     private LootGame Game { get { return LootGame.Instance; } }
     public Deck Deck { get { return deck; } }
     public List<CardLoot> DeckList { get { return deckList; } }
+    public Zone DrawPile { get { return drawPile; } }
+    public bool IsEmpty { get { return drawPile.Contents.Count <= 0; } }
 
     public void Init()
     {

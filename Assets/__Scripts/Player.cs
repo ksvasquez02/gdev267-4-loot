@@ -5,6 +5,7 @@ using System;
 [Serializable]
 public class Player : MonoBehaviour
 {
+    [Header("Dynamic")]
     public int id = -1;
     public GameObject hud;
     public ZoneHand hand;
@@ -51,6 +52,16 @@ public class Player : MonoBehaviour
         {
             AddToLoot(card);
         }
+    }
+
+    public int GetLootTally()
+    {
+        int tally = 0;
+        foreach (CardLoot card in loot.Contents)
+        {
+            if (card.IsMerchant) tally += card.rank;
+        }
+        return tally;
     }
 
     public void SaveTarget(Battle target)

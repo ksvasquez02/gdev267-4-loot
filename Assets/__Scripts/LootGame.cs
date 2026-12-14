@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using TMPro;
+using Unity.Multiplayer.PlayMode;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -48,8 +49,9 @@ public class LootGame : MonoBehaviour
     public Player ActivePlayer { get { return players[activeId]; } }
     public TurnPhase Phase { get { return turnPhase; } }
     public Battle Target { get { return target; } }
-    public Zone DrawPile { get { return _deck.drawPile; } }
+    public Zone DrawPile { get { return _deck.DrawPile; } }
     public Zone DiscardPile { get { return _deck.discardPile; } }
+    public HighlightManager Highlight { get { return _highlight; } }
     #endregion
 
     #region Init
@@ -71,6 +73,8 @@ public class LootGame : MonoBehaviour
         {
             InitPlayer(i);
         }
+
+        _ui.Init();
 
         activeId = 0;
         StartTurn();
@@ -118,6 +122,7 @@ public class LootGame : MonoBehaviour
         // Proceed to main phase
         turnPhase = TurnPhase.main;
 
+        _ui.UpdateGameHUD();
         _highlight.UpdateCardOverlays();
     }
 
@@ -158,6 +163,13 @@ public class LootGame : MonoBehaviour
     {
         if (turnPhase != TurnPhase.end) return;
         turnPhase = TurnPhase.standby;
+
+        if (CheckForGameOver())
+        {
+            GameOver();
+            return;
+        }
+
         _ui.DisplayStandbyScreen();
     }
 
@@ -181,6 +193,30 @@ public class LootGame : MonoBehaviour
 
         // Start a new turn
         StartTurn();
+    }
+
+    public bool CheckForGameOver()
+    {
+        return DrawPile.IsEmpty && ActivePlayer.Hand.IsEmpty;
+    }
+
+    public void GameOver()
+    {
+        if (turnPhase < TurnPhase.end) return;
+
+        // Determine winner (multiple if tied)
+        List<Player> winners = new();
+        int highScore = -1;
+        foreach(Player pl in players)
+        {
+            int playerScore = pl.GetLootTally();
+            if (playerScore > highScore)
+                winners.Clear();
+            if (playerScore == highScore)
+                winners.Add(pl);
+        }
+
+        _ui.DisplayGameOverScreen(winners);
     }
     #endregion
 
@@ -216,7 +252,7 @@ public class LootGame : MonoBehaviour
     private void DrawCardFromPile(CardLoot topDeck, Zone drawPile)
     {
         // (Safety) Can't draw from a non-draw pile
-        if (drawPile != _deck.drawPile) return;
+        if (drawPile != DrawPile) return;
 
         CardLoot drawn = _deck.Draw();
         ActivePlayer.AddToHand(drawn);
@@ -246,18 +282,22 @@ public class LootGame : MonoBehaviour
             CompleteTurn();
         }
         // Play a pirate (or admiral) to battle
-        else if (target != null)
+        else if (target != null && target.IsPlayable(card))
         {
-            if (!target.IsPlayable(card))
-            {
-                Debug.LogWarning($"Can't play card {card.gameObject.name} to battle {target.gameObject.name}");
-                return;
-            }
-
             hand.Remove(card);
             target.Add(card);
 
             _highlight.HighlightBattleOwn(target, true, 2);
+
+            CompleteTurn();
+        }
+        // Discard a card (only allowed if the draw pile is empty)
+        else if (DrawPile.IsEmpty)
+        {
+            Debug.Log($"Draw pile is empty and no valid target! Discarding card.");
+
+            hand.Remove(card);
+            _deck.Discard(card);
 
             CompleteTurn();
         }
@@ -348,16 +388,16 @@ public class LootGame : MonoBehaviour
         return offset;
     }
 
-    public static bool IS_PLAYABLE(CardLoot card, Battle target = null)
+    public bool IsPlayable(CardLoot card, Battle target = null)
     {
         if (card.IsMerchant) return true;
 
-        if (target == null)
+        if (target != null && target.IsPlayable(card))
         {
-            if (!card.IsMerchant) return false;
+            return true;
         }
 
-        return target.IsPlayable(card);
+        return DrawPile.IsEmpty;
     }
 
     public static string ALIAS(int id)

@@ -29,6 +29,7 @@ public class Zone : MonoBehaviour
     public Vector3 Center {  get { return (Vector3)rectTrans.rect.center + transform.position; } }
     public List<CardLoot> Contents { get { return contents; } }
     public string Label { get { return label; } }
+    public bool IsEmpty { get { return contents.Count == 0; }  }
 
     public delegate void ZoneChangeEvent(CardLoot newCard);
     public ZoneChangeEvent OnZoneChange;

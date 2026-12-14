@@ -13,6 +13,14 @@ public class HighlightManager : MonoBehaviour
     private LootGame Game { get { return LootGame.Instance; } }
     private int ActiveId { get { return Game.ActiveId; } }
 
+    public Color GetColorFromId(int id)
+    {
+        if (ActiveId == id) return colorFriendly;
+
+        int relId = Game.GetRelativePlayerId(id);
+        int normRel = relId % colorEnemy.Length;
+        return colorEnemy[normRel];
+    }
 
     public void ColorOutline(CardLoot card)
     {
@@ -169,7 +177,7 @@ public class HighlightManager : MonoBehaviour
         foreach (CardLoot card in Game.ActivePlayer.hand.Contents)
         {
             bool validPhase = Game.Phase == LootGame.TurnPhase.main;
-            bool playable = LootGame.IS_PLAYABLE(card, Game.Target);
+            bool playable = Game.IsPlayable(card, Game.Target);
             card.Outliner.DisplayOverlay(!validPhase || !playable);
         }
     }
