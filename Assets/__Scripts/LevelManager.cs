@@ -11,8 +11,8 @@ public class LevelManager : MonoBehaviour
 
     private void Start()
     {
-        LootConfig.PLAYER_COUNT = defaultConfig.playerCount;
-        defaultConfig.Init();
+        LootConfig config = Instantiate(defaultConfig);
+        config.Init();
     }
 
     public void LoadLevel(string scene)
@@ -28,6 +28,7 @@ public class LevelManager : MonoBehaviour
 
     public void LoadTitle()
     {
+        LootConfig.PLAYER_COUNT = defaultConfig.playerCount;
         LoadLevel(titleScreen);
     }
 }

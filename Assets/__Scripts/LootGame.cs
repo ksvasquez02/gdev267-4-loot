@@ -29,6 +29,8 @@ public class LootGame : MonoBehaviour
     [SerializeField]
     private BattleLayout sea;
     [SerializeField]
+    private CameraMover cameraMover;
+    [SerializeField]
     private BackgroundExpander expandBG;
 
     [Header("Dynamic")]
@@ -40,7 +42,6 @@ public class LootGame : MonoBehaviour
     private TurnPhase turnPhase = TurnPhase.start;
     [SerializeField]
     private Battle target;
-    private float baseCamSize;
 
     private DeckManager _deck;
     private HighlightManager _highlight;
@@ -68,7 +69,6 @@ public class LootGame : MonoBehaviour
 
     void Start()
     {
-        baseCamSize = Camera.main.orthographicSize;
         _deck.Init();
         Init(LootConfig.PLAYER_COUNT);
     }
@@ -354,26 +354,15 @@ public class LootGame : MonoBehaviour
     public void OnExpandArea(int expansions, Vector2 offset)
     {
         // Adjust camera pos
-        Vector3 camPos = Camera.main.transform.position;
-
         int expX = Mathf.FloorToInt((expansions + 1) / 2);
         int expY = Mathf.FloorToInt(expansions / 2);
 
-        camPos.x = 0.5f * expX * offset.x;
-        camPos.y = 0.5f * expY * offset.y;
-        Camera.main.transform.position = camPos;
+        Vector2 expPos = new Vector2(expX * offset.x, expY * offset.y) * 0.5f;
+        float expSize = cameraMover.GetSizeToExpandMove(expPos);
+        cameraMover.StartMove(expPos, expSize);
 
-        // Expand camera size
-        float widthRatio = (float)Screen.width / Screen.height;
-        float baseCamWidth = baseCamSize * widthRatio;
-
-        float expandMultiX = 1 + Mathf.Abs(offset.x * expX) / (baseCamWidth * 2);
-        float expandMultiY = 1 + Mathf.Abs(offset.y * expY) / (baseCamSize * 2);
-
-        float camSize = baseCamSize * Mathf.Max(expandMultiX, expandMultiY);
-        Camera.main.orthographicSize = camSize;
-
-        float largestSize = Mathf.Max(camSize, camSize * widthRatio) * 2;
+        // Expand BG size
+        float largestSize = Mathf.Max(expSize, expSize * cameraMover.WidthRatio) * 2;
         expandBG.ExpandToSize(largestSize);
     }
 
