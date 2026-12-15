@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 237e7a0542926df4d98dacc7b4ae6817, type: 3}
   m_Name: CardSpritesLoot
   m_EditorClassIdentifier: Assembly-CSharp::CardSpritesLootSO
-  cardBack: {fileID: 21300000, guid: a8185ed8d47594bb8a3b8e2d9233f769, type: 3}
+  cardBack: {fileID: 21300000, guid: 5359757baf8fb994fb8e2cd03d1ff22b, type: 3}
   cardBackGold: {fileID: 21300000, guid: 8ecf4828943064b3a96f6258b54c0f11, type: 3}
   cardFront: {fileID: 21300000, guid: 873a7658b7ec742228520c7b15510f4d, type: 3}
   cardFrontGold: {fileID: 21300000, guid: 944dc539459fe4109b973bd4c97f68ee, type: 3}
@@ -27,11 +27,11 @@ MonoBehaviour:
   colorPirateV: {r: 0.5411765, g: 0.1686275, b: 0.8862746, a: 1}
   colorMerchant: {r: 0.854902, g: 0.6470588, b: 0.1254902, a: 1}
   faceSprites:
-  - {fileID: 21300000, guid: 8627cb5f71edd764d937b86469b02e7c, type: 3}
-  - {fileID: 21300000, guid: 756ae8241a665d749b27dfd994b54b74, type: 3}
-  - {fileID: 21300000, guid: 2c818fccafcd39147a3b9cb4e6b11af7, type: 3}
-  - {fileID: 21300000, guid: 20cfd1c79bf40a34e9445f0c4158c273, type: 3}
-  - {fileID: 21300000, guid: ffce701495c2a7f46984a3615e6271fb, type: 3}
+  - {fileID: 21300000, guid: 77be764fb1edba64fa7fc669b07dfb9d, type: 2}
+  - {fileID: 21300000, guid: cf34588f29a59a340b436b67f1097bb1, type: 2}
+  - {fileID: 21300000, guid: e508d8b6c711c104d82c37925a180a4b, type: 2}
+  - {fileID: 21300000, guid: 7a5d34615fcd5da4781128cdebb792d4, type: 2}
+  - {fileID: 21300000, guid: 5b587e6223fa7ea47b243ae0882f6578, type: 2}
   rankSprites:
   - {fileID: 3511996523978390141, guid: d0c845d4237544f98853405c6817ee79, type: 3}
   - {fileID: -2261305175963411493, guid: d0c845d4237544f98853405c6817ee79, type: 3}
