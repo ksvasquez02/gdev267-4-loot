@@ -3,12 +3,11 @@ using UnityEngine;
 
 public class HighlightManager : MonoBehaviour
 {
+    [Header("Inscribed")]
     [SerializeField]
     private Color colorFriendly;
     [SerializeField]
     private Color[] colorEnemy;
-    [SerializeField]
-    private Color colorGame;
 
     private LootGame Game { get { return LootGame.Instance; } }
     private int ActiveId { get { return Game.ActiveId; } }

@@ -1535,14 +1535,13 @@ MonoBehaviour:
   - {x: -9, y: 4}
   - {x: 5, y: 4}
   - {x: 8, y: -2}
+  rowsCols: {x: 2, y: 3}
   expandCol:
   - {x: -16, y: 10}
   - {x: -13, y: 10}
   expansionOffset: {x: 7, y: -6}
-  rowsCols: {x: 2, y: 3}
   points: []
   battles: []
-  latestPoint: 0
   expansions: 0
 --- !u!114 &687637056 stripped
 MonoBehaviour:
@@ -3152,8 +3151,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootGame
   prefabPlayer: {fileID: 7215415181120008021, guid: e93cce520a8da1040aea71eb14d8aa24, type: 3}
-  startingHand: 6
   prefabPlayerHUD: {fileID: 6909324229190904235, guid: 59ede5fca1877b348bc875e01b6626cb, type: 3}
+  startingHand: 6
   playAnchor: {fileID: 342689784}
   sea: {fileID: 531173675}
   expandBG: {fileID: 1044437646}
@@ -3178,7 +3177,6 @@ MonoBehaviour:
   - {r: 0.8, g: 0.3866667, b: 0, a: 1}
   - {r: 0.8, g: 0, b: 0.1333336, a: 1}
   - {r: 0.8, g: 0, b: 0.8, a: 1}
-  colorGame: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &1787995860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3340,10 +3338,6 @@ PrefabInstance:
     - target: {fileID: 2600523177596460724, guid: ca8b47c5cb30d7148adb8db2e9b79f56, type: 3}
       propertyPath: m_Name
       value: __Level_Mananger
-      objectReference: {fileID: 0}
-    - target: {fileID: 4751529236407901982, guid: ca8b47c5cb30d7148adb8db2e9b79f56, type: 3}
-      propertyPath: playerCount
-      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

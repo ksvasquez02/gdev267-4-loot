@@ -11,6 +11,7 @@ public class DeckManager : MonoBehaviour
     [Header("Dynamic")]
     [SerializeField]
     private List<CardLoot> deckList;
+
     private Deck deck;
 
     private LootGame Game { get { return LootGame.Instance; } }

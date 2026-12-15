@@ -21,9 +21,9 @@ public class LootGame : MonoBehaviour
     [SerializeField]
     private GameObject prefabPlayer;
     [SerializeField]
-    private int startingHand = 5;
-    [SerializeField]
     private GameObject prefabPlayerHUD;
+    [SerializeField]
+    private int startingHand = 5;
     [SerializeField]
     private Transform playAnchor;
     [SerializeField]
@@ -69,17 +69,8 @@ public class LootGame : MonoBehaviour
     void Start()
     {
         baseCamSize = Camera.main.orthographicSize;
-
         _deck.Init();
-
-        if (LevelManager.Instance != null)
-        {
-            Init(LevelManager.Instance.playerCount);
-        }
-        else
-        {
-            Init(4);
-        }
+        Init(LootConfig.PLAYER_COUNT);
     }
 
     public void Init(int playerCount)

@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2600523177596460724
+--- !u!1 &7215415181120008021
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,41 +8,45 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 10512715527560305}
-  - component: {fileID: 4751529236407901982}
+  - component: {fileID: 7179674775784014745}
+  - component: {fileID: 3696131044412845665}
   m_Layer: 0
-  m_Name: __Level_Mananger
+  m_Name: P_Player
   m_TagString: Untagged
-  m_Icon: {fileID: 4162164826716764455, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &10512715527560305
+--- !u!4 &7179674775784014745
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2600523177596460724}
+  m_GameObject: {fileID: 7215415181120008021}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 666, y: 666, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4751529236407901982
+--- !u!114 &3696131044412845665
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2600523177596460724}
+  m_GameObject: {fileID: 7215415181120008021}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b143ca12fa5a7d45b373673e46a3266, type: 3}
+  m_Script: {fileID: 11500000, guid: c10a4c49168891546b1d89188518964a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  playerCount: 0
-  mainLevel: __Loot_Scene
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  id: -1
+  hud: {fileID: 0}
+  hand: {fileID: 0}
+  loot: {fileID: 0}
+  lastTarget: {fileID: 0}
+  hasAction: 0

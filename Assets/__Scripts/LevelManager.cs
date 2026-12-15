@@ -4,19 +4,15 @@ using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
-    public static LevelManager Instance;
+    public LootConfig defaultConfig;
 
-    public int playerCount = 0;
     public string mainLevel;
+    public string titleScreen;
 
-    private void Awake()
+    private void Start()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-
+        LootConfig.PLAYER_COUNT = defaultConfig.playerCount;
+        defaultConfig.Init();
     }
 
     public void LoadLevel(string scene)
@@ -26,7 +22,12 @@ public class LevelManager : MonoBehaviour
 
     public void LoadGame(int playerCount)
     {
-        Instance.playerCount = playerCount;
-        SceneManager.LoadScene(mainLevel);
+        LootConfig.PLAYER_COUNT = playerCount;
+        LoadLevel(mainLevel);
+    }
+
+    public void LoadTitle()
+    {
+        LoadLevel(titleScreen);
     }
 }

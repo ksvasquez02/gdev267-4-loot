@@ -150,7 +150,7 @@ GameObject:
   - component: {fileID: 6303568496349564941}
   - component: {fileID: 722450915920162409}
   m_Layer: 5
-  m_Name: SlotCardCanvas
+  m_Name: P_CardScoreSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
